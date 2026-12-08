@@ -370,6 +370,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .tdlist .tdtext span:first-child{overflow-wrap:anywhere}
 @media (hover:hover){.tdlist .tdtext:hover{background:rgba(90,65,48,.08)}}
 .wolist li.done label span{text-decoration:line-through;opacity:.6}
+.wopanel h3{display:flex;align-items:center;gap:8px}
 .wodone,.wonote{margin:8px 0 2px;font-size:13px}
 .cdmark.womark{color:#3F6B4A}.cdmark.holmark{color:#A0582A}.holic{display:inline-flex;color:#A0582A}
 .cdsec{margin:30px 0 12px}.cdsec:first-of-type{margin-top:6px}
@@ -633,6 +634,7 @@ function seed(){
 const LS='workbench-data-v1';
 let D=(()=>{try{const s=localStorage.getItem(LS);if(s)return JSON.parse(s)}catch(e){}return null})()||seed();
 function migrate(){if((D.schedVer||1)<3){D.schedules=defaultSchedules();D.schedVer=3}testOn=!!D.settings.prefs.testMode;if(!Array.isArray(D.history))D.history=[];if(!D.reading)D.reading={prog:{}}
+ if(D.workouts){for(const k in D.workouts){const w=D.workouts[k];delete w.on;if(!Object.keys(w).length)delete D.workouts[k]}if(!Object.keys(D.workouts).length)delete D.workouts}
  {const W=D.settings.worship;if(W&&W.tueTitle==='Worship practice'){W.tueTitle='Worship Practice';(D.events||[]).forEach(e=>{if(e.title==='Worship practice')e.title='Worship Practice'})}}}
 const isT=o=>!!o&&typeof o==='object'&&['id','projectId','epId'].some(k=>typeof o[k]==='string'&&o[k].startsWith('T_'));
 function stripT(x){if(Array.isArray(x))return x.filter(o=>!isT(o)).map(stripT);if(x&&typeof x==='object'){const o={};for(const k in x)o[k]=stripT(x[k]);return o}return x}
@@ -659,8 +661,8 @@ function describeChange(A,B){
   if(/^show|hiddenTags/.test(k)){add('Calendar filter changed');break}
   add('A setting changed');break}
  if(out.length)return out[0];
- if(J(A.workouts)!==J(B.workouts)){const wa=A.workouts||{},wb=B.workouts||{};for(const d of new Set([...Object.keys(wa),...Object.keys(wb)])){if(J(wa[d])===J(wb[d]))continue;if(!wa[d])add('Made '+fmtD(d)+' a workout day');else if(!wb[d])add(fmtD(d)+' is no longer a workout day');else if(J(wa[d].items)!==J(wb[d].items))add('Edited the workout for '+fmtD(d));else add('Checked off part of the workout');break}if(out.length)return out[0]}
- if(J((A.settings||{}).workout)!==J((B.settings||{}).workout))return 'Changed the default workout';
+ if(J(A.workouts)!==J(B.workouts)){const wa=A.workouts||{},wb=B.workouts||{};for(const d of new Set([...Object.keys(wa),...Object.keys(wb)])){if(J(wa[d])===J(wb[d]))continue;if(J((wa[d]||{}).items)!==J((wb[d]||{}).items))add('Edited the workout for '+fmtD(d));else add('Checked off part of the workout');break}if(out.length)return out[0]}
+ {const wa=(A.settings||{}).workout||{},wb=(B.settings||{}).workout||{};if(J(wa.days)!==J(wb.days))return 'Changed workout days';if(J(wa)!==J(wb))return 'Changed the default workout'}
  if(J((A.settings||{}).hideHol)!==J((B.settings||{}).hideHol))return 'Changed which holidays show';
  const ca=idMap((A.settings||{}).channels),cb=idMap((B.settings||{}).channels);
  for(const id in cb){const o=ca[id],n=cb[id];if(!o){add('Added channel '+qq(n.name));continue}if(J(o)===J(n))continue;
@@ -896,7 +898,7 @@ function render(){
 function renderModal(){
  const el=document.getElementById('modal');document.body.classList.toggle('mopen',!!S.modal);
  if(!S.modal){el.innerHTML='';return}
- const M={project:mProject,newVideo:mNewVideo,log:mLog,card:mCard,sched:mSched,pub:mPub,ytFilter:mYtFilter,day:mDay,event:mEvent,worship:mWorship,calFilter:mCalFilter,countdown:mCountdown,list:mList,noteEdit:mNoteEdit,itemEdit:mItemEdit,holPick:mHolPick,woEdit:mWoEdit,qnew:mQnew,ntEdit:mNtEdit,ntManage:mNtManage,confirm:mConfirm,book:mBook,rdFinish:mRdFinish,marginsFin:mMarginsFin,planPreview:mPlanPreview,bookEdit:mBookEdit,serEdit:mSerEdit,ibEdit:mIbEdit,consEdit:mConsEdit,catColor:mCatColor,logEntry:mLogEntry,star:mStar,reopen:mReopen,cdDelR:mCdDelR,prView:mPrView,prEdit:mPrEdit,prCard:mPrCard,psManage:mPsManage,ctEdit:mCtEdit,epName:mEpName,toSeries:mToSeries,editProject:mEditProject,selah:mSelah};
+ const M={project:mProject,newVideo:mNewVideo,log:mLog,card:mCard,sched:mSched,pub:mPub,ytFilter:mYtFilter,day:mDay,event:mEvent,worship:mWorship,calFilter:mCalFilter,countdown:mCountdown,list:mList,noteEdit:mNoteEdit,itemEdit:mItemEdit,holPick:mHolPick,woEdit:mWoEdit,woDay:mWoDay,qnew:mQnew,ntEdit:mNtEdit,ntManage:mNtManage,confirm:mConfirm,book:mBook,rdFinish:mRdFinish,marginsFin:mMarginsFin,planPreview:mPlanPreview,bookEdit:mBookEdit,serEdit:mSerEdit,ibEdit:mIbEdit,consEdit:mConsEdit,catColor:mCatColor,logEntry:mLogEntry,star:mStar,reopen:mReopen,cdDelR:mCdDelR,prView:mPrView,prEdit:mPrEdit,prCard:mPrCard,psManage:mPsManage,ctEdit:mCtEdit,epName:mEpName,toSeries:mToSeries,editProject:mEditProject,selah:mSelah};
  const m=S.modal;
  const same=el._m===m;const ov0=el.querySelector('.overlay'),md0=el.querySelector('.modal');const st=same&&ov0?[ov0.scrollTop,md0?md0.scrollTop:0]:null;
  el.innerHTML=`<div class="overlay" data-act="closeModal"><div class="modal ${m.narrow?'narrow':''}" role="dialog" aria-modal="true" data-act="noop">${M[m.type](m)}</div></div>`;
@@ -1136,6 +1138,7 @@ function itemsIn(a,b){
 function upLoad(){if(S.upLoaded)return;S.upLoaded=1;try{const o=JSON.parse(localStorage.getItem('wb-up')||'{}');S.upF=o.f||'all';S.upN=o.n||7;S.upC=!!o.c}catch(e){S.upF='all';S.upN=7}}
 function upSave(){try{localStorage.setItem('wb-up',JSON.stringify({f:S.upF,n:S.upN,c:S.upC}))}catch(e){}}
 function upItems(a,b){const out=[];
+ if(woDays().length)for(let d=a;d<=b;d=addD(d,1))if(woOn(d))out.push({d,t:'',ic:'dumbbell',title:'Workout',col:'#3F6B4A',lab:'Workout',done:woAllDone(d),f:['wo'],act:`data-act="woOpen" data-v="${d}"`});
  for(const h of holOcc(a,b))out.push({d:h.d,t:'',ic:'holiday',title:h.name,col:'#B0703A',lab:'Holiday',f:['hol'],act:`data-act="go" data-v="countdowns"`});
  for(const c of D.countdowns)for(const d of cdOcc(c,a,b))out.push({d,t:cdKind(c)==='once'&&c.time||'',ic:cdIcon(c),title:'Countdown: '+c.title+(cdKind(c)!=='once'?' ('+cdLabel(c,d).toLowerCase()+')':''),col:'#C9A24A',lab:'Countdown',f:['cd'],act:`data-act="cdEdit" data-id="${c.id}"`});
  for(const ev of D.events)for(const d of occ(ev,a,b)){const tg=tagOf(ev.tag);out.push({d,ev:ev.id,t:ev.time||'',title:ev.title,star:ev.star,done:(ev.doneDates||[]).includes(d),col:tg?tg.color:'#7A6A52',lab:tg?tg.name:'',f:tg?['t:'+tg.id]:[],act:`data-act="eventEdit" data-id="${ev.id}" data-v="${d}"`})}
@@ -1160,7 +1163,7 @@ function schedFor(d){const dow=pd(d).getDay();const sc=D.schedules||[];return sc
 function vToday(){
  const t=today(),d=S.todayD||t,isT=d===t,isPast=d<t;const sc=schedFor(d);const rest=sc&&sc.rest;
  const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes());
- const head=`<div class="head thead"><div><div class="teyebrow">${isT?'Today':isPast?'Looking back':'Looking ahead'}</div><h1>${fmtLong(d)}</h1>${isT?`<div class="tclock" id="tclock">${fmtT(hm)}</div>`:''}</div><div class="tools"><button class="btn${woOn(d)?' primary':''}" data-act="woToggle" data-v="${d}" aria-pressed="${woOn(d)}" title="${woOn(d)?'Workout day. Tap to undo':'Make this a workout day'}">${ic('dumbbell',16)}<span>Workout</span></button>${isT?`<button class="btn" data-act="selah">Selah</button>`:''}<button class="btn icon" aria-label="Previous day" data-act="todayMove" data-v="-1">${ic('left')}</button>${isT?'':`<button class="btn" data-act="todayMove" data-v="0">Today</button>`}<button class="btn icon" aria-label="Next day" data-act="todayMove" data-v="1">${ic('right')}</button></div></div>`;
+ const head=`<div class="head thead"><div><div class="teyebrow">${isT?'Today':isPast?'Looking back':'Looking ahead'}</div><h1>${fmtLong(d)}</h1>${isT?`<div class="tclock" id="tclock">${fmtT(hm)}</div>`:''}</div><div class="tools">${isT?`<button class="btn" data-act="selah">Selah</button>`:''}<button class="btn icon" aria-label="Previous day" data-act="todayMove" data-v="-1">${ic('left')}</button>${isT?'':`<button class="btn" data-act="todayMove" data-v="0">Today</button>`}<button class="btn icon" aria-label="Next day" data-act="todayMove" data-v="1">${ic('right')}</button></div></div>`;
  // events
  const ev=upItems(d,d);
  const evRows=ev.map(x=>x.ev?`<div class="uprow evrow${x.done?' done':''}"><button class="evmain" ${x.act}><span class="utime">${x.t?fmtT(x.t):'All day'}</span><span class="tchk-sp" aria-hidden="true"></span><span class="utitle">${esc(x.title)}${x.star?` <span class="evstar">${ic('star',12)}</span>`:''}</span>${x.lab?`<span class="lbadge">${esc(x.lab)}</span>`:''}</button><button class="tchk" data-act="evDone" data-id="${x.ev}" data-v="${x.d}" aria-pressed="${!!x.done}" aria-label="${x.done?'Mark '+esc(x.title)+' as not done':'Mark '+esc(x.title)+' as done'}" title="${x.done?'Done. Tap to undo':'Mark as done'}" style="--tc:${x.col}"><span>${x.done?ic('check',11):''}</span></button></div>`:`<button class="uprow${x.done?' done':''}" ${x.act}><span class="utime">${x.t?fmtT(x.t):(x.ic?'':'All day')}</span>${x.done?`<span class="uic" style="color:${x.col}">${ic('check',15)}</span>`:x.ic?`<span class="uic" style="color:${x.col}">${ic(x.ic,15)}</span>`:`<span class="dot" style="background:${x.col}"></span>`}<span class="utitle">${esc(x.title)}${x.star?` <span class="evstar">${ic('star',12)}</span>`:''}</span>${x.lab?`<span class="lbadge">${esc(x.lab)}</span>`:''}</button>`).join('');
@@ -1194,7 +1197,7 @@ function vToday(){
   if(H.length){const LS=D.lists.filter(l=>H.some(x=>x.l===l));let f=S.tdF||'';if(f&&!LS.some(l=>l.id===f))f='';const show=H.filter(x=>!f||x.l.id===f);
    tdP=`<section class="tcard t-td"><div class="throw"><h2 class="th">High Priority</h2><button class="btn sm" data-act="go" data-v="lists">To-Do Lists</button></div><div class="panel tpanel">${LS.length>1?`<div class="chips tdtabs" role="group" aria-label="Show list"><button class="chip" data-act="tdTab" data-v="" aria-pressed="${!f}">All</button>${LS.map(l=>`<button class="chip" data-act="tdTab" data-v="${l.id}" aria-pressed="${f===l.id}">${esc(l.name)}<span class="kind">${H.filter(x=>x.l===l).length}</span></button>`).join('')}</div>`:''}<ul class="tdlist">${show.map(({l,i})=>`<li><label class="tdbox"><input type="checkbox" data-chg="itemToggle" data-id="${l.id}" data-i="${i.id}" aria-label="Check off ${esc(i.text)}"></label><button class="tdtext" data-act="itemEdit" data-id="${l.id}" data-i="${i.id}"><span>${esc(i.text)}</span>${!f&&LS.length>1?`<span class="lbadge">${esc(l.name)}</span>`:''}</button></li>`).join('')}</ul></div></section>`}}
  let woP='';
- if(woOn(d)){const w=woDay(d),L=woItems(d),dn=new Set(w.done||[]);const custom=Array.isArray(w.items);
+ if(false){const w=woDay(d),L=woItems(d),dn=new Set(w.done||[]);const custom=Array.isArray(w.items);
   woP=`<section class="tcard t-wo"><div class="throw"><h2 class="th">Workout</h2><button class="btn sm" data-act="woEdit" data-v="${d}">${ic('edit',15)}<span>Edit${custom?'':' for this day'}</span></button></div><div class="panel tpanel">${L.length?`<ul class="tdlist wolist">${L.map((x,k)=>`<li${dn.has(k)?' class="done"':''}><label><input type="checkbox" ${dn.has(k)?'checked':''} data-chg="woCheck" data-v="${d}" data-i="${k}"><span>${esc(x)}</span></label></li>`).join('')}</ul>${dn.size===L.length?'<p class="hint wodone">All done.</p>':''}`:`<p class="hint tempty">No workout set yet. Tap Edit, or set a default in Settings, under Calendar.</p>`}${custom?'<p class="hint wonote">Changed for this day.</p>':''}</div></section>`}
  const right=['ev',...(woP?['wo']:[]),...(tdP?['td']:[]),...((wkP||pastP)?['wk']:[]),...(soonP?['soon']:[])];
  const rows=(L,R)=>{const n=Math.max(L.length,R.length);const o=[];for(let k=0;k<n;k++)o.push('"'+(L[Math.min(k,L.length-1)])+' '+(R[Math.min(k,R.length-1)])+'"');return o.join(' ')};
@@ -1273,9 +1276,9 @@ function mDay(m){
  it.pubs.forEach(e=>li.push(`<li><button data-act="openProject" data-id="${e.projectId}">${ic('clap',16)}<span>${esc(fullName(e))} publishes</span></button></li>`));
  it.logs.forEach(l=>{const e=ep(l.epId);li.push(`<li><button data-act="openProject" data-id="${e?e.projectId:''}">${ic('check',16)}<span>${l.finished?'Finished':'Worked on'} ${esc(stageN(l.stage))}: ${esc(e?fullName(e):'removed video')}</span></button></li>`)});
  holOcc(d,d).forEach(h=>li.push(`<li><button data-act="go" data-v="countdowns"><span class="holic">${ic('holiday',16)}</span><span>${esc(h.name)}</span><span class="tm">Holiday</span></button></li>`));
- if(woOn(d))li.push(`<li><button data-act="woGoDay" data-v="${d}">${ic('dumbbell',16)}<span>Workout day</span><span class="tm">Workout</span></button></li>`);
+ if(woOn(d))li.push(`<li><button data-act="woOpen" data-v="${d}">${ic('dumbbell',16)}<span>Workout${woAllDone(d)?' (done)':''}</span><span class="tm">Workout</span></button></li>`);
  return `<h2>${fmtLong(d)}</h2>${li.length?`<ul class="daylist">${li.join('')}</ul>`:'<p class="hint">Nothing on this day.</p>'}
- <div class="actions"><button class="btn left" data-act="woToggle" data-v="${d}" aria-pressed="${woOn(d)}">${ic('dumbbell',16)}<span>${woOn(d)?'Workout day ✓':'Make it a workout day'}</span></button><button class="btn" data-act="closeModal">Close</button><button class="btn primary" data-act="eventNew" data-v="${d}">${ic('plus')}<span>Add event</span></button></div>`;
+ <div class="actions"><button class="btn" data-act="closeModal">Close</button><button class="btn primary" data-act="eventNew" data-v="${d}">${ic('plus')}<span>Add event</span></button></div>`;
 }
 function mEvent(m){
  const tags=D.settings.tags;
@@ -1364,7 +1367,7 @@ function vSchedule(){
   <div class="tools" style="margin-top:16px"><button class="btn sm danger" data-act="schedDel" data-id="${cur.id}">Delete schedule</button></div>`;
  }
  const days=`<p class="hint-dark" style="margin:0 0 12px">${cur.days.length?cur.days.map(i=>DOW[i]).join(', '):'No days set'}</p>`;
- if(cur.rest)return head+tabs+days+`<div class="panel sabbath"><h2 class="sh">${esc(cur.restTitle||cur.name)}</h2><div class="orn" aria-hidden="true"></div>${cur.quote?`<p class="sq">${esc(cur.quote)}</p>`:''}${cur.quoteRef?`<div class="sr2">${esc(cur.quoteRef)}</div>`:''}</div>`;
+ if(cur.rest)return head+tabs+days+`<div class="panel sabbath"><h2 class="sh">${esc(cur.restTitle||cur.name)}</h2><div class="orn" aria-hidden="true"></div>${cur.quote?`<p class="sq">${esc(cur.quote)}</p>`:''}${cur.quoteRef?`<div class="sr2">${esc(cur.quoteRef)}</div>`:''}</div>`+woPanel();
  const applies=cur.days.includes(dow);
  const n=new Date();const withSeg=segGroups(blocks);const nowG=nowGrp(withSeg,pad(n.getHours())+':'+pad(n.getMinutes()));
  const rows=[];let last=-1;
@@ -1379,8 +1382,9 @@ function vSchedule(){
   if(r.label)return `<li class="seg ${cls.join(' ')}"><span class="time"></span><span class="node" aria-hidden="true"></span><span class="segname">${r.label}${isCur?'<span class="sr"> (now)</span>':''}</span></li>`;
   const b=r.b;return `<li class="${b.time?'timed':''} ${cls.join(' ')}"><span class="time">${b.time?fmtT(b.time):''}</span><span class="node" aria-hidden="true"></span><span class="lbl">${esc(b.label)}</span></li>`;
  }).join('');
- return head+tabs+days+`<div class="panel" style="max-width:720px;overflow:hidden"><ul class="thread">${html||'<li class="empty" style="display:block">No blocks yet.</li>'}</ul></div>`;
+ return head+tabs+days+`<div class="panel" style="max-width:720px;overflow:hidden"><ul class="thread">${html||'<li class="empty" style="display:block">No blocks yet.</li>'}</ul></div>`+woPanel();
 }
+function woPanel(){const W=woDays();return `<div class="panel setcard wopanel" style="max-width:720px;margin-top:22px"><h3>${ic('dumbbell',18)} Workout days</h3><p class="hint">Pick the days you work out. They show a Workout on Today and on the calendar; tap it to see the exercises.</p><div class="chips" style="margin-top:12px">${DOW.map((d,i)=>`<button class="chip" data-act="woDayT" data-v="${i}" aria-pressed="${W.includes(i)}">${d}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${woDef().length?woDef().length+' exercise'+(woDef().length>1?'s':'')+' in your default workout.':'No default workout yet.'} <button class="linkbtn" data-act="woSettings">Change it in Settings</button></p></div>`}
 
 /* ---------- countdowns ---------- */
 const cdKind=c=>c.kind==='anniv'||c.kind==='bday'?c.kind:'once';
@@ -1394,7 +1398,10 @@ const cdIcon=c=>cdKind(c)==='bday'?'cake':'hour';
 const woLines=v=>String(v||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,80);
 const woDef=()=>((D.settings.workout||{}).items||[]);
 const woDay=d=>(D.workouts||{})[d];
-const woOn=d=>!!(woDay(d)&&woDay(d).on);
+const woDays=()=>((D.settings.workout||{}).days||[]);
+const woOn=d=>woDays().includes(pd(d).getDay());
+const woClean=d=>{if(!D.workouts)return;const w=D.workouts[d];if(w&&!Object.keys(w).length)delete D.workouts[d];if(!Object.keys(D.workouts).length)delete D.workouts};
+const woAllDone=d=>{const L=woItems(d),w=woDay(d);return L.length>0&&!!w&&(w.done||[]).length>=L.length};
 const woItems=d=>{const w=woDay(d);return w&&Array.isArray(w.items)?w.items:woDef()};
 /* holidays (worked out each year, never stored) */
 function easterOf(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return y+'-'+pad(mo)+'-'+pad(da)}
@@ -1448,6 +1455,9 @@ function vCountdowns(){
  ${past.length?`<h2 class="cdsec">Passed</h2><div class="cdgrid">${past.map(card).join('')}</div>`:''}`;
 }
 function mHolPick(m){const hid=holHidden();const t=today();return `<h2>Choose holidays</h2><p class="sub">Tap to show or hide. Dates are worked out for each year.</p><div class="chips" style="margin-top:12px">${holNext(t).map(h=>`<button class="chip" data-act="holT" data-v="${h.id}" aria-pressed="${!hid.includes(h.id)}">${esc(h.name)}</button>`).join('')}</div><div class="actions"><button class="btn primary" data-act="closeModal">Done</button></div>`}
+function mWoDay(m){const d=m.date,L=woItems(d),w=woDay(d)||{},dn=new Set(w.done||[]),custom=Array.isArray(w.items);
+ return `<h2>${ic('dumbbell',20)} Workout</h2><p class="sub">${esc(fmtLong(d))}</p>${L.length?`<ul class="tdlist wolist" style="margin-top:10px">${L.map((x,k)=>`<li${dn.has(k)?' class="done"':''}><label><input type="checkbox" ${dn.has(k)?'checked':''} data-chg="woCheck" data-v="${d}" data-i="${k}"><span>${esc(x)}</span></label></li>`).join('')}</ul>${L.length&&dn.size>=L.length?'<p class="hint wodone">All done.</p>':''}`:'<p class="hint">No exercises yet. Tap Edit, or set your default workout in Settings, under Calendar.</p>'}${custom?'<p class="hint wonote">Changed for this day.</p>':''}
+ <div class="actions"><button class="btn left" data-act="woEdit" data-v="${d}">${ic('edit',15)}<span>Edit${custom?'':' for this day'}</span></button><button class="btn primary" data-act="closeModal">Done</button></div>`}
 function mWoEdit(m){const def=woDef();return `<h2>Workout for ${esc(fmtLong(m.date))}</h2><label class="f" for="wo-t">One exercise or step per line</label><textarea id="wo-t" data-bind="text" rows="9" autofocus>${esc(m.text)}</textarea><p class="hint">Changes apply to this day only. Your default workout is in Settings, under Calendar.</p>
  <div class="actions">${m.custom?`<button class="btn left" data-act="woReset">Use the default</button>`:''}<button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="woSave">Save</button></div>`}
 function mCdDelR(m){const c=D.countdowns.find(x=>x.id===m.id);if(!c)return '';const nx=cdNext(c,today());const hasPast=addD(nx,-1)>=c.date;
@@ -1949,7 +1959,7 @@ function vSettings(){
   <div class="chips" style="gap:12px"><div style="flex:2 1 200px"><label class="f" for="w1">Sunday event name</label><input id="w1" type="text" value="${esc(W.sunTitle)}" data-chg="worship" data-k="sunTitle"></div><div style="flex:1 1 130px"><label class="f" for="w2">Sunday time</label><input id="w2" type="time" value="${esc(W.sunTime)}" data-chg="worship" data-k="sunTime"></div></div>
   <div class="chips" style="gap:12px"><div style="flex:2 1 200px"><label class="f" for="w3">Practice event name</label><input id="w3" type="text" value="${esc(W.tueTitle)}" data-chg="worship" data-k="tueTitle"></div><div style="flex:1 1 130px"><label class="f" for="w4">Tuesday practice time</label><input id="w4" type="time" value="${esc(W.tueTime)}" data-chg="worship" data-k="tueTime"></div></div>
   <p class="hint">Changes apply to Sundays you add from now on. Events already on the calendar can be edited one at a time.</p></div>
-  <div class="panel setcard"><h3>Default workout</h3><p class="hint">What a workout day starts with. Make a day a workout day from the Today page or a day on the calendar; each day can then be changed on its own.</p><label class="f" for="wo-def">One exercise or step per line</label><textarea id="wo-def" rows="8" data-chg="woDefault" placeholder="Warm-up, 5 minutes&#10;Push-ups, 3 sets of 10">${esc(woDef().join('\n'))}</textarea></div>`;
+  <div class="panel setcard"><h3>Default workout</h3><p class="hint">The exercises every workout day starts with. Choose which days are workout days on the Daily Schedule page. Any single day can be changed by opening its Workout.</p><label class="f" for="wo-def">One exercise or step per line</label><textarea id="wo-def" rows="8" data-chg="woDefault" placeholder="Warm-up, 5 minutes&#10;Push-ups, 3 sets of 10">${esc(woDef().join('\n'))}</textarea></div>`;
  }else if(s==='general'){
   body=`<div class="panel setcard"><h3>Deleting</h3><p class="hint">Deleting always asks first for notes, events, countdowns, videos, lists and schedules.</p><div style="margin-top:12px"><button class="chip" data-act="confirmSmallT" aria-pressed="${D.settings.prefs.confirmSmall!==false}">Also ask for small things</button></div><p class="hint">Small things are list items, schedule blocks, work stages and upload checklist items. With this off they go right away, and Undo still brings them back.</p></div>`;
  }else if(s==='reading'){
@@ -2194,11 +2204,12 @@ const A={
  cfHol(){const P=D.settings.prefs;if(P.showHol===false)delete P.showHol;else P.showHol=false;commit()},
  holPick(){openModal({type:'holPick',narrow:true})},
  holT({v}){const a=D.settings.hideHol=(D.settings.hideHol||[]).slice();const i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);if(!a.length)delete D.settings.hideHol;commit()},
- woToggle({v}){const d=v||S.todayD||today();D.workouts=D.workouts||{};if(woOn(d)){delete D.workouts[d];if(!Object.keys(D.workouts).length)delete D.workouts}else D.workouts[d]={on:true};commit()},
- woEdit({v}){const w=woDay(v);openModal({type:'woEdit',narrow:true,date:v,text:woItems(v).join('\n'),custom:!!(w&&Array.isArray(w.items))})},
- woSave(){const m=S.modal;const w=woDay(m.date);if(!w){S.modal=null;return render()}const L=woLines(m.text);if(JSON.stringify(L)===JSON.stringify(woDef()))delete w.items;else w.items=L;delete w.done;S.modal=null;commit()},
- woReset(){const m=S.modal;const w=woDay(m.date);S.modal=null;if(w){delete w.items;delete w.done}commit()},
- woGoDay({v}){S.modal=null;S.view='today';S.todayD=v===today()?null:v;render();window.scrollTo(0,0)},
+ woSettings(e,t,ev){if(ev)ev.preventDefault();S.view='settings';S.setSec='calendar';render();requestAnimationFrame(()=>{const x=document.getElementById('wo-def');if(x){x.scrollIntoView({block:'center'});x.focus()}})},
+ woOpen({v}){openModal({type:'woDay',narrow:true,date:v,back:S.modal&&S.modal.type==='day'?S.modal:null})},
+ woEdit({v}){const w=woDay(v);openModal({type:'woEdit',narrow:true,date:v,text:woItems(v).join('\n'),custom:!!(w&&Array.isArray(w.items)),back:S.modal})},
+ woSave(){const m=S.modal;const d=m.date;D.workouts=D.workouts||{};const w=D.workouts[d]=D.workouts[d]||{};const L=woLines(m.text);if(JSON.stringify(L)===JSON.stringify(woDef()))delete w.items;else w.items=L;delete w.done;woClean(d);S.modal=m.back||null;commit()},
+ woReset(){const m=S.modal;const w=woDay(m.date);if(w){delete w.items;delete w.done}woClean(m.date);S.modal=m.back||null;commit()},
+ woDayT({v}){const W=D.settings.workout=D.settings.workout||{items:[]};const a=(W.days||[]).slice();const i=a.indexOf(+v);if(i<0)a.push(+v);else a.splice(i,1);a.sort();if(a.length)W.days=a;else delete W.days;commit()},
  bookShelf({id}){const b=RI().map[id];if(!b)return;const tab=b.track==='interlude'?'interludes':b.track;S.modal=null;S.planEdit=false;S.view='reading';S.rdTab=tab;render();requestAnimationFrame(()=>{const el=document.querySelector(`.wall [data-act=bookOpen][data-id="${CSS.escape(id)}"]`);if(!el){toast('That book isn’t on a shelf right now');return}el.scrollIntoView({block:'center',inline:'center'});el.classList.remove('spot');void el.offsetWidth;el.classList.add('spot');setTimeout(()=>el.classList.remove('spot'),2600)})},
  bkOffT(){const P=D.settings.prefs;if(P.bkDays===0)delete P.bkDays;else P.bkDays=0;commit()},
  bkLater(){try{localStorage.setItem('wb-bk-snooze',String(Date.now()+Math.min(3,bkDays())*864e5))}catch(e){}render()},
@@ -2338,9 +2349,9 @@ const CHG={
  chName(t){const v=t.value.trim();if(v){chan(t.dataset.id).name=v;commit()}},
  tagName(t){const v=t.value.trim();if(v){tagOf(t.dataset.id).name=v;commit()}},
  worship(t){D.settings.worship[t.dataset.k]=t.value;commit()},
- woCheck(t){const w=woDay(t.dataset.v);if(!w)return;const i=+t.dataset.i;const a=new Set(w.done||[]);if(t.checked)a.add(i);else a.delete(i);if(a.size)w.done=[...a].sort((x,y)=>x-y);else delete w.done;commit()},
+ woCheck(t){const d=t.dataset.v;D.workouts=D.workouts||{};const w=D.workouts[d]=D.workouts[d]||{};const i=+t.dataset.i;const a=new Set(w.done||[]);if(t.checked)a.add(i);else a.delete(i);if(a.size)w.done=[...a].sort((x,y)=>x-y);else delete w.done;woClean(d);commit()},
  bkDays(t){const n=Math.round(+t.value);if(!(n>=1)){t.value=bkDays();return}D.settings.prefs.bkDays=Math.min(365,n);commit()},
- woDefault(t){D.settings.workout={items:woLines(t.value)};commit()},
+ woDefault(t){D.settings.workout={...(D.settings.workout||{}),items:woLines(t.value)};commit()},
  importFile(t){const f=t.files&&t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!data||!data.settings||!Array.isArray(data.projects))throw 0;openModal({type:'confirm',narrow:true,title:'Restore this backup?',text:'Everything currently in the app will be replaced by the backup from '+(data.updatedAt?fmtD(ds(new Date(data.updatedAt))):'the file')+'.',yes:'Restore',run:'importDo',data})}catch(e){toast('That file isn’t a Workbench backup')}};r.readAsText(f);t.value=''}
 };
 
