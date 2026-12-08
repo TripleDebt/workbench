@@ -1138,7 +1138,7 @@ function itemsIn(a,b){
 function upLoad(){if(S.upLoaded)return;S.upLoaded=1;try{const o=JSON.parse(localStorage.getItem('wb-up')||'{}');S.upF=o.f||'all';S.upN=o.n||7;S.upC=!!o.c}catch(e){S.upF='all';S.upN=7}}
 function upSave(){try{localStorage.setItem('wb-up',JSON.stringify({f:S.upF,n:S.upN,c:S.upC}))}catch(e){}}
 function upItems(a,b){const out=[];
- if(woDays().length)for(let d=a;d<=b;d=addD(d,1))if(woOn(d))out.push({d,t:'',ic:'dumbbell',title:'Workout',col:'#3F6B4A',lab:'Workout',done:woAllDone(d),f:['wo'],act:`data-act="woOpen" data-v="${d}"`});
+ if(a===b&&woOn(a))for(const d of [a])out.push({d,t:'',ic:'dumbbell',title:'Workout',col:'#3F6B4A',lab:'Workout',done:woAllDone(d),f:['wo'],act:`data-act="woOpen" data-v="${d}"`});
  for(const h of holOcc(a,b))out.push({d:h.d,t:'',ic:'holiday',title:h.name,col:'#B0703A',lab:'Holiday',f:['hol'],act:`data-act="go" data-v="countdowns"`});
  for(const c of D.countdowns)for(const d of cdOcc(c,a,b))out.push({d,t:cdKind(c)==='once'&&c.time||'',ic:cdIcon(c),title:'Countdown: '+c.title+(cdKind(c)!=='once'?' ('+cdLabel(c,d).toLowerCase()+')':''),col:'#C9A24A',lab:'Countdown',f:['cd'],act:`data-act="cdEdit" data-id="${c.id}"`});
  for(const ev of D.events)for(const d of occ(ev,a,b)){const tg=tagOf(ev.tag);out.push({d,ev:ev.id,t:ev.time||'',title:ev.title,star:ev.star,done:(ev.doneDates||[]).includes(d),col:tg?tg.color:'#7A6A52',lab:tg?tg.name:'',f:tg?['t:'+tg.id]:[],act:`data-act="eventEdit" data-id="${ev.id}" data-v="${d}"`})}
@@ -1208,7 +1208,7 @@ function vToday(){
 }
 setInterval(()=>{if(S.view!=='today'||S.todayD)return;const el=document.getElementById('tclock');const n=new Date();if(el)el.textContent=fmtT(pad(n.getHours())+':'+pad(n.getMinutes()));const k=nowKey();if(S.tKey&&S.tKey!==k&&!S.modal&&!(document.activeElement&&document.activeElement.matches('input,textarea')))render();S.tKey=k},20000);
 function calDayBits(d,it){
- const cds=holOcc(d,d).map(h=>`<span class="cdmark holmark" title="Holiday">${ic('holiday',12)}<span class="t">${esc(h.name)}</span></span>`).join('')+it.cds.map(c=>`<span class="cdmark" title="${cdKind(c)==='bday'?'Birthday':'Countdown'}">${ic(cdIcon(c),12)}<span class="t">${esc(c.title)}</span></span>`).join('')+(woOn(d)?`<span class="cdmark womark" title="Workout day">${ic('dumbbell',12)}<span class="t">Workout</span></span>`:'');
+ const cds=holOcc(d,d).map(h=>`<span class="cdmark holmark" title="Holiday">${ic('holiday',12)}<span class="t">${esc(h.name)}</span></span>`).join('')+it.cds.map(c=>`<span class="cdmark" title="${cdKind(c)==='bday'?'Birthday':'Countdown'}">${ic(cdIcon(c),12)}<span class="t">${esc(c.title)}</span></span>`).join('');
  const chips=[...it.events.map(ev=>{const tg=tagOf(ev.tag);const dn=(ev.doneDates||[]).includes(d);return `<span class="ev${dn?' done':''}">${dn?`<span class="evcheck" style="color:${tg?tg.color:'#7A6A52'}">${ic('check',13)}</span>`:`<span class="dot" style="background:${tg?tg.color:'#7A6A52'}"></span>`}<span class="t">${ev.time?fmtT(ev.time).replace(':00','').replace(' ','').toLowerCase()+' ':''}${esc(ev.title)}</span>${ev.star?`<span class="evstar">${ic('star',11)}</span>`:''}</span>`}),
   ...it.recs.map(e=>{const tg=tagOf('recording');return `<span class="ev"><span class="dot" style="background:${tg?tg.color:'#C9A24A'}"></span><span class="t">Record ${esc(fullName(e))}</span></span>`})];
  const pubs=it.pubs.map(e=>`<span class="ev" title="Publishes">${ic('clap',13)}<span class="t">${esc(fullName(e))}</span></span>`).join('');
@@ -1276,7 +1276,6 @@ function mDay(m){
  it.pubs.forEach(e=>li.push(`<li><button data-act="openProject" data-id="${e.projectId}">${ic('clap',16)}<span>${esc(fullName(e))} publishes</span></button></li>`));
  it.logs.forEach(l=>{const e=ep(l.epId);li.push(`<li><button data-act="openProject" data-id="${e?e.projectId:''}">${ic('check',16)}<span>${l.finished?'Finished':'Worked on'} ${esc(stageN(l.stage))}: ${esc(e?fullName(e):'removed video')}</span></button></li>`)});
  holOcc(d,d).forEach(h=>li.push(`<li><button data-act="go" data-v="countdowns"><span class="holic">${ic('holiday',16)}</span><span>${esc(h.name)}</span><span class="tm">Holiday</span></button></li>`));
- if(woOn(d))li.push(`<li><button data-act="woOpen" data-v="${d}">${ic('dumbbell',16)}<span>Workout${woAllDone(d)?' (done)':''}</span><span class="tm">Workout</span></button></li>`);
  return `<h2>${fmtLong(d)}</h2>${li.length?`<ul class="daylist">${li.join('')}</ul>`:'<p class="hint">Nothing on this day.</p>'}
  <div class="actions"><button class="btn" data-act="closeModal">Close</button><button class="btn primary" data-act="eventNew" data-v="${d}">${ic('plus')}<span>Add event</span></button></div>`;
 }
@@ -1384,7 +1383,7 @@ function vSchedule(){
  }).join('');
  return head+tabs+days+`<div class="panel" style="max-width:720px;overflow:hidden"><ul class="thread">${html||'<li class="empty" style="display:block">No blocks yet.</li>'}</ul></div>`+woPanel();
 }
-function woPanel(){const W=woDays();return `<div class="panel setcard wopanel" style="max-width:720px;margin-top:22px"><h3>${ic('dumbbell',18)} Workout days</h3><p class="hint">Pick the days you work out. They show a Workout on Today and on the calendar; tap it to see the exercises.</p><div class="chips" style="margin-top:12px">${DOW.map((d,i)=>`<button class="chip" data-act="woDayT" data-v="${i}" aria-pressed="${W.includes(i)}">${d}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${woDef().length?woDef().length+' exercise'+(woDef().length>1?'s':'')+' in your default workout.':'No default workout yet.'} <button class="linkbtn" data-act="woSettings">Change it in Settings</button></p></div>`}
+function woPanel(){const W=woDays();return `<div class="panel setcard wopanel" style="max-width:720px;margin-top:22px"><h3>${ic('dumbbell',18)} Workout days</h3><p class="hint">Pick the days you work out. Those days show a Workout on the Today page; tap it to see the exercises.</p><div class="chips" style="margin-top:12px">${DOW.map((d,i)=>`<button class="chip" data-act="woDayT" data-v="${i}" aria-pressed="${W.includes(i)}">${d}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${woDef().length?woDef().length+' exercise'+(woDef().length>1?'s':'')+' in your default workout.':'No default workout yet.'} <button class="linkbtn" data-act="woSettings">Change it in Settings</button></p></div>`}
 
 /* ---------- countdowns ---------- */
 const cdKind=c=>c.kind==='anniv'||c.kind==='bday'?c.kind:'once';
