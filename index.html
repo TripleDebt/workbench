@@ -361,10 +361,26 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .thead{align-items:flex-end}
 .teyebrow{font:600 12px/1 var(--sans,inherit);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .tclock{font:400 20px/1.2 var(--serif);color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
-.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"sch ev" "sch wk" "sch soon";gap:22px 26px;align-items:start}
-.t-ev{grid-area:ev}.t-wk{grid-area:wk}.t-soon{grid-area:soon}.t-sch{grid-area:sch;grid-row:1 / span 3}
-.t-td{grid-area:td}.tgrid.hastd{grid-template-areas:"sch ev" "sch td" "sch wk" "sch soon"}.tgrid.hastd .t-sch{grid-row:1 / span 4}
-@media (max-width:900px){.tgrid,.tgrid.hastd{grid-template-columns:minmax(0,1fr);grid-template-areas:"ev" "wk" "sch" "soon"}.tgrid.hastd{grid-template-areas:"ev" "td" "wk" "sch" "soon"}.t-sch,.tgrid.hastd .t-sch{grid-row:auto}}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:var(--ga);gap:22px 26px;align-items:start}
+.t-wo{grid-area:wo}
+.tgrid.rest .tsab{max-width:none}
+@media (max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:var(--gm)}}
+.tdlist li .tdbox{flex:none;display:flex;align-items:center;justify-content:center;min-width:32px;min-height:40px;margin-left:-6px;cursor:pointer}
+.tdlist .tdtext{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:40px;background:transparent;border:0;border-radius:8px;padding:4px 6px;font:400 17px/1.3 var(--serif);color:inherit;text-align:left;cursor:pointer}
+.tdlist .tdtext span:first-child{overflow-wrap:anywhere}
+@media (hover:hover){.tdlist .tdtext:hover{background:rgba(90,65,48,.08)}}
+.wolist li.done label span{text-decoration:line-through;opacity:.6}
+.wodone,.wonote{margin:8px 0 2px;font-size:13px}
+.cdmark.womark{color:#3F6B4A}
+.cdsec{margin:30px 0 12px}.cdsec:first-of-type{margin-top:6px}
+.cdholh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 12px}.cdholh .toggle-h{flex:1 1 auto;margin:0}
+.cd.hol{cursor:default}
+@keyframes spotpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,120,0)}15%,55%{box-shadow:0 0 0 4px rgba(255,214,120,.95),0 0 22px 6px rgba(255,214,120,.55)}}
+.spot{animation:spotpulse 2.6s ease;position:relative;z-index:2;transform:translateY(-8px);transition:transform .3s}
+.bkint{margin-top:12px}
+.t-ev{grid-area:ev}.t-wk{grid-area:wk}.t-soon{grid-area:soon}.t-sch{grid-area:sch}
+.t-td{grid-area:td}
+
 .tdtabs{margin:8px 0 12px}.tdtabs .chip{min-height:32px;padding:2px 13px 0;font-size:13px;line-height:1;gap:6px}.tdtabs .chip .kind{font-size:13px;line-height:1;font-variant-numeric:tabular-nums;color:inherit;opacity:.7}
 .tdlist{list-style:none;margin:0;padding:0}.tdlist li{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;border-radius:8px}
 .tdlist li+li{border-top:1px solid rgba(90,65,48,.12)}
@@ -560,6 +576,8 @@ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
 list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+cake:'<path d="M4 21h16M5 21v-6.5A1.5 1.5 0 0 1 6.5 13h11a1.5 1.5 0 0 1 1.5 1.5V21M5 17.2c1.2.9 2.4.9 3.5 0s2.3-.9 3.5 0 2.3.9 3.5 0 2.3-.9 3.5 0M8.5 13v-2.5M12 13v-2.5M15.5 13v-2.5M8.5 7.6c-.7-.6-.7-1.4 0-2.3.7.9.7 1.7 0 2.3zM12 7.6c-.7-.6-.7-1.4 0-2.3.7.9.7 1.7 0 2.3zM15.5 7.6c-.7-.6-.7-1.4 0-2.3.7.9.7 1.7 0 2.3z"/>',
+dumbbell:'<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
 hour:'<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
 book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
 note:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h5"/>',
@@ -600,7 +618,7 @@ function seed(){
  settings:{
   channels:[ch('My channel','#3E6FA8',st)],
   tags:[{id:'recording',name:'Recording',color:'#C9A24A',fixed:true}],
-  worship:{sunTitle:'Worship Team',sunTime:'09:00',tueTitle:'Worship practice',tueTime:'19:00'},
+  worship:{sunTitle:'Worship Team',sunTime:'09:00',tueTitle:'Worship Practice',tueTime:'19:00'},
   prefs:{showLogs:true,showRec:true,showPub:true,hiddenTags:[]}
  },
  projects:[],episodes:[],events:[],logs:[],countdowns:[],notes:[],
@@ -613,7 +631,8 @@ function seed(){
 /* ---------- storage & sync ---------- */
 const LS='workbench-data-v1';
 let D=(()=>{try{const s=localStorage.getItem(LS);if(s)return JSON.parse(s)}catch(e){}return null})()||seed();
-function migrate(){if((D.schedVer||1)<3){D.schedules=defaultSchedules();D.schedVer=3}testOn=!!D.settings.prefs.testMode;if(!Array.isArray(D.history))D.history=[];if(!D.reading)D.reading={prog:{}}}
+function migrate(){if((D.schedVer||1)<3){D.schedules=defaultSchedules();D.schedVer=3}testOn=!!D.settings.prefs.testMode;if(!Array.isArray(D.history))D.history=[];if(!D.reading)D.reading={prog:{}}
+ {const W=D.settings.worship;if(W&&W.tueTitle==='Worship practice'){W.tueTitle='Worship Practice';(D.events||[]).forEach(e=>{if(e.title==='Worship practice')e.title='Worship Practice'})}}}
 const isT=o=>!!o&&typeof o==='object'&&['id','projectId','epId'].some(k=>typeof o[k]==='string'&&o[k].startsWith('T_'));
 function stripT(x){if(Array.isArray(x))return x.filter(o=>!isT(o)).map(stripT);if(x&&typeof x==='object'){const o={};for(const k in x)o[k]=stripT(x[k]);return o}return x}
 function countT(x){if(Array.isArray(x))return x.reduce((n,o)=>n+(isT(o)?1:countT(o)),0);if(x&&typeof x==='object')return Object.values(x).reduce((n,v)=>n+countT(v),0);return 0}
@@ -634,9 +653,13 @@ function describeChange(A,B){
   if(k==='startToday'){add('“Open on Today” turned '+(pb.startToday===false?'off':'on'));break}
   if(k==='wood'){add('Wood style changed');break}
   if(k==='lastBackup'){add('Backup saved');break}
+  if(k==='bkDays'){add(pb.bkDays===0?'Backup reminders turned off':pb.bkDays==null?'Backup reminders turned on':'Backup reminder set to every '+pb.bkDays+' days');break}
   if(/^show|hiddenTags/.test(k)){add('Calendar filter changed');break}
   add('A setting changed');break}
  if(out.length)return out[0];
+ if(J(A.workouts)!==J(B.workouts)){const wa=A.workouts||{},wb=B.workouts||{};for(const d of new Set([...Object.keys(wa),...Object.keys(wb)])){if(J(wa[d])===J(wb[d]))continue;if(!wa[d])add('Made '+fmtD(d)+' a workout day');else if(!wb[d])add(fmtD(d)+' is no longer a workout day');else if(J(wa[d].items)!==J(wb[d].items))add('Edited the workout for '+fmtD(d));else add('Checked off part of the workout');break}if(out.length)return out[0]}
+ if(J((A.settings||{}).workout)!==J((B.settings||{}).workout))return 'Changed the default workout';
+ if(J((A.settings||{}).hideHol)!==J((B.settings||{}).hideHol))return 'Changed which holidays show';
  const ca=idMap((A.settings||{}).channels),cb=idMap((B.settings||{}).channels);
  for(const id in cb){const o=ca[id],n=cb[id];if(!o){add('Added channel '+qq(n.name));continue}if(J(o)===J(n))continue;
   if(o.name!==n.name)add('Renamed channel '+qq(o.name)+' to '+qq(n.name));else if(J(o.checklist)!==J(n.checklist))add('Edited upload checklist for '+qq(n.name));else if(J(o.stages)!==J(n.stages))add('Edited stages for '+qq(n.name));else if(o.color!==n.color)add('Changed color of '+qq(n.name));else add('Edited channel '+qq(n.name))}
@@ -775,8 +798,8 @@ const curSound2=()=>{const P=D.settings.prefs;if(!P.sound2)return null;return SO
 function btnTarget(t){if(!t||!t.closest)return null;if(t.matches&&t.matches('input[type=checkbox]'))return t;const b=t.closest('button,[role=button],a[href]');if(!b||b.disabled||b.closest('.nav-btn'))return null;if(/^sound2?Pick$/.test(b.dataset.act||''))return null;return b}
 Object.keys(SOUNDS).forEach(loadSound);
 let lastPT='mouse';document.addEventListener('pointerdown',e=>{lastPT=e.pointerType||'mouse'},true);
-document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.nav-btn');if(!b)return;if(e.pointerType!=='touch')tock();b.classList.remove('settle','release');b.classList.add('pushing')});
-['pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{const b=e.target.closest&&e.target.closest('.nav-btn.pushing');if(b)b.classList.remove('pushing')},true));
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const b=e.target.closest&&e.target.closest('.nav-btn');if(!b)return;if(e.pointerType!=='touch')tock();b.classList.remove('settle','release');b.classList.add('pushing')});
+['pointercancel','pointerleave','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{const b=e.target.closest&&e.target.closest('.nav-btn.pushing');if(b)b.classList.remove('pushing')},true));
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('nav-btn'))tock()});
 document.addEventListener('pointerdown',e=>{if(e.button>0||e.pointerType==='touch')return;if(btnTarget(e.target))playSound(curSound2())},true);
 /* on touch screens, sound waits for a real tap so scrolling over a button stays silent */
@@ -848,7 +871,8 @@ const sz=fixed?'2500px 200px':'1000px 80px';const L=[];
  return 'var(--noise),'+L.join(',')+','+w.c[1]}
 let woodNow=null;
 function applyWood(){const k=(D.settings.prefs.wood)||'walnut';if(k===woodNow)return;woodNow=k;const w=woodOf(k);document.body.style.background=woodBg(w,true);document.documentElement.style.setProperty('--ground',w.src?w.c:w.c[1])}
-function bkDue(){const lb=D.settings.prefs.lastBackup||0;if(Date.now()-lb<14*864e5)return false;let sn=0;try{sn=+localStorage.getItem('wb-bk-snooze')||0}catch(e){}return Date.now()>sn}
+const bkDays=()=>{const n=+D.settings.prefs.bkDays;return n>0?Math.round(n):14};
+function bkDue(){if(D.settings.prefs.bkDays===0)return false;const lb=D.settings.prefs.lastBackup||0;if(Date.now()-lb<bkDays()*864e5)return false;let sn=0;try{sn=+localStorage.getItem('wb-bk-snooze')||0}catch(e){}return Date.now()>sn}
 function render(){
  applyWood();
  const views={prayer:vPrayer,today:vToday,calendar:vCalendar,schedule:vSchedule,youtube:vYouTube,lists:vLists,countdowns:vCountdowns,reading:vReading,notes:vNotes,log:vLog,search:vSearch,settings:vSettings};
@@ -870,7 +894,7 @@ function render(){
 function renderModal(){
  const el=document.getElementById('modal');document.body.classList.toggle('mopen',!!S.modal);
  if(!S.modal){el.innerHTML='';return}
- const M={project:mProject,newVideo:mNewVideo,log:mLog,card:mCard,sched:mSched,pub:mPub,ytFilter:mYtFilter,day:mDay,event:mEvent,worship:mWorship,calFilter:mCalFilter,countdown:mCountdown,list:mList,noteEdit:mNoteEdit,itemEdit:mItemEdit,qnew:mQnew,ntEdit:mNtEdit,ntManage:mNtManage,confirm:mConfirm,book:mBook,rdFinish:mRdFinish,marginsFin:mMarginsFin,planPreview:mPlanPreview,bookEdit:mBookEdit,serEdit:mSerEdit,ibEdit:mIbEdit,consEdit:mConsEdit,catColor:mCatColor,logEntry:mLogEntry,star:mStar,reopen:mReopen,cdDelR:mCdDelR,prView:mPrView,prEdit:mPrEdit,prCard:mPrCard,psManage:mPsManage,ctEdit:mCtEdit,epName:mEpName,toSeries:mToSeries,editProject:mEditProject,selah:mSelah};
+ const M={project:mProject,newVideo:mNewVideo,log:mLog,card:mCard,sched:mSched,pub:mPub,ytFilter:mYtFilter,day:mDay,event:mEvent,worship:mWorship,calFilter:mCalFilter,countdown:mCountdown,list:mList,noteEdit:mNoteEdit,itemEdit:mItemEdit,holPick:mHolPick,woEdit:mWoEdit,qnew:mQnew,ntEdit:mNtEdit,ntManage:mNtManage,confirm:mConfirm,book:mBook,rdFinish:mRdFinish,marginsFin:mMarginsFin,planPreview:mPlanPreview,bookEdit:mBookEdit,serEdit:mSerEdit,ibEdit:mIbEdit,consEdit:mConsEdit,catColor:mCatColor,logEntry:mLogEntry,star:mStar,reopen:mReopen,cdDelR:mCdDelR,prView:mPrView,prEdit:mPrEdit,prCard:mPrCard,psManage:mPsManage,ctEdit:mCtEdit,epName:mEpName,toSeries:mToSeries,editProject:mEditProject,selah:mSelah};
  const m=S.modal;
  const same=el._m===m;const ov0=el.querySelector('.overlay'),md0=el.querySelector('.modal');const st=same&&ov0?[ov0.scrollTop,md0?md0.scrollTop:0]:null;
  el.innerHTML=`<div class="overlay" data-act="closeModal"><div class="modal ${m.narrow?'narrow':''}" role="dialog" aria-modal="true" data-act="noop">${M[m.type](m)}</div></div>`;
@@ -1110,7 +1134,7 @@ function itemsIn(a,b){
 function upLoad(){if(S.upLoaded)return;S.upLoaded=1;try{const o=JSON.parse(localStorage.getItem('wb-up')||'{}');S.upF=o.f||'all';S.upN=o.n||7;S.upC=!!o.c}catch(e){S.upF='all';S.upN=7}}
 function upSave(){try{localStorage.setItem('wb-up',JSON.stringify({f:S.upF,n:S.upN,c:S.upC}))}catch(e){}}
 function upItems(a,b){const out=[];
- for(const c of D.countdowns)for(const d of cdOcc(c,a,b))out.push({d,t:cdKind(c)==='once'&&c.time||'',ic:'hour',title:'Countdown: '+c.title+(cdKind(c)!=='once'?' ('+cdLabel(c,d).toLowerCase()+')':''),col:'#C9A24A',lab:'Countdown',f:['cd'],act:`data-act="cdEdit" data-id="${c.id}"`});
+ for(const c of D.countdowns)for(const d of cdOcc(c,a,b))out.push({d,t:cdKind(c)==='once'&&c.time||'',ic:cdIcon(c),title:'Countdown: '+c.title+(cdKind(c)!=='once'?' ('+cdLabel(c,d).toLowerCase()+')':''),col:'#C9A24A',lab:'Countdown',f:['cd'],act:`data-act="cdEdit" data-id="${c.id}"`});
  for(const ev of D.events)for(const d of occ(ev,a,b)){const tg=tagOf(ev.tag);out.push({d,ev:ev.id,t:ev.time||'',title:ev.title,star:ev.star,done:(ev.doneDates||[]).includes(d),col:tg?tg.color:'#7A6A52',lab:tg?tg.name:'',f:tg?['t:'+tg.id]:[],act:`data-act="eventEdit" data-id="${ev.id}" data-v="${d}"`})}
  for(const e of D.episodes){const p=proj(e.projectId);if(!p)continue;const ch=chan(p.channel);
   if(e.sched&&e.sched.date>=a&&e.sched.date<=b)out.push({d:e.sched.date,t:e.sched.time||'',title:'Record '+fullName(e)+(e.sched.with?', with '+e.sched.with:''),col:(tagOf('recording')||{}).color||'#C9A24A',lab:ch.name,f:['c:'+p.channel,'t:recording'],act:`data-act="openProject" data-id="${p.id}"`});
@@ -1133,7 +1157,7 @@ function schedFor(d){const dow=pd(d).getDay();const sc=D.schedules||[];return sc
 function vToday(){
  const t=today(),d=S.todayD||t,isT=d===t,isPast=d<t;const sc=schedFor(d);const rest=sc&&sc.rest;
  const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes());
- const head=`<div class="head thead"><div><div class="teyebrow">${isT?'Today':isPast?'Looking back':'Looking ahead'}</div><h1>${fmtLong(d)}</h1>${isT?`<div class="tclock" id="tclock">${fmtT(hm)}</div>`:''}</div><div class="tools">${isT?`<button class="btn" data-act="selah">Selah</button>`:''}<button class="btn icon" aria-label="Previous day" data-act="todayMove" data-v="-1">${ic('left')}</button>${isT?'':`<button class="btn" data-act="todayMove" data-v="0">Today</button>`}<button class="btn icon" aria-label="Next day" data-act="todayMove" data-v="1">${ic('right')}</button></div></div>`;
+ const head=`<div class="head thead"><div><div class="teyebrow">${isT?'Today':isPast?'Looking back':'Looking ahead'}</div><h1>${fmtLong(d)}</h1>${isT?`<div class="tclock" id="tclock">${fmtT(hm)}</div>`:''}</div><div class="tools"><button class="btn${woOn(d)?' primary':''}" data-act="woToggle" data-v="${d}" aria-pressed="${woOn(d)}" title="${woOn(d)?'Workout day. Tap to undo':'Make this a workout day'}">${ic('dumbbell',16)}<span>Workout</span></button>${isT?`<button class="btn" data-act="selah">Selah</button>`:''}<button class="btn icon" aria-label="Previous day" data-act="todayMove" data-v="-1">${ic('left')}</button>${isT?'':`<button class="btn" data-act="todayMove" data-v="0">Today</button>`}<button class="btn icon" aria-label="Next day" data-act="todayMove" data-v="1">${ic('right')}</button></div></div>`;
  // events
  const ev=upItems(d,d);
  const evRows=ev.map(x=>x.ev?`<div class="uprow evrow${x.done?' done':''}"><button class="evmain" ${x.act}><span class="utime">${x.t?fmtT(x.t):'All day'}</span><span class="tchk-sp" aria-hidden="true"></span><span class="utitle">${esc(x.title)}${x.star?` <span class="evstar">${ic('star',12)}</span>`:''}</span>${x.lab?`<span class="lbadge">${esc(x.lab)}</span>`:''}</button><button class="tchk" data-act="evDone" data-id="${x.ev}" data-v="${x.d}" aria-pressed="${!!x.done}" aria-label="${x.done?'Mark '+esc(x.title)+' as not done':'Mark '+esc(x.title)+' as done'}" title="${x.done?'Done. Tap to undo':'Mark as done'}" style="--tc:${x.col}"><span>${x.done?ic('check',11):''}</span></button></div>`:`<button class="uprow${x.done?' done':''}" ${x.act}><span class="utime">${x.t?fmtT(x.t):(x.ic?'':'All day')}</span>${x.done?`<span class="uic" style="color:${x.col}">${ic('check',15)}</span>`:x.ic?`<span class="uic" style="color:${x.col}">${ic(x.ic,15)}</span>`:`<span class="dot" style="background:${x.col}"></span>`}<span class="utitle">${esc(x.title)}${x.star?` <span class="evstar">${ic('star',12)}</span>`:''}</span>${x.lab?`<span class="lbadge">${esc(x.lab)}</span>`:''}</button>`).join('');
@@ -1165,12 +1189,20 @@ function vToday(){
  let tdP='';
  if(isT){const K=todoKey();const H=D.lists.flatMap(l=>l.items.filter(i=>!i.done&&i.pri==='high').map(i=>({l,i}))).sort((a,b)=>K.get(a.i.id)-K.get(b.i.id));
   if(H.length){const LS=D.lists.filter(l=>H.some(x=>x.l===l));let f=S.tdF||'';if(f&&!LS.some(l=>l.id===f))f='';const show=H.filter(x=>!f||x.l.id===f);
-   tdP=`<section class="tcard t-td"><div class="throw"><h2 class="th">High Priority</h2><button class="btn sm" data-act="go" data-v="lists">To-Do Lists</button></div><div class="panel tpanel">${LS.length>1?`<div class="chips tdtabs" role="group" aria-label="Show list"><button class="chip" data-act="tdTab" data-v="" aria-pressed="${!f}">All</button>${LS.map(l=>`<button class="chip" data-act="tdTab" data-v="${l.id}" aria-pressed="${f===l.id}">${esc(l.name)}<span class="kind">${H.filter(x=>x.l===l).length}</span></button>`).join('')}</div>`:''}<ul class="tdlist">${show.map(({l,i})=>`<li><label><input type="checkbox" data-chg="itemToggle" data-id="${l.id}" data-i="${i.id}"><span>${esc(i.text)}</span>${!f&&LS.length>1?`<span class="lbadge">${esc(l.name)}</span>`:''}</label></li>`).join('')}</ul></div></section>`}}
- return head+`<div class="tgrid${tdP?' hastd':''}">${evP}${tdP}${wkP||pastP}${soonP}${schP}</div>`;
+   tdP=`<section class="tcard t-td"><div class="throw"><h2 class="th">High Priority</h2><button class="btn sm" data-act="go" data-v="lists">To-Do Lists</button></div><div class="panel tpanel">${LS.length>1?`<div class="chips tdtabs" role="group" aria-label="Show list"><button class="chip" data-act="tdTab" data-v="" aria-pressed="${!f}">All</button>${LS.map(l=>`<button class="chip" data-act="tdTab" data-v="${l.id}" aria-pressed="${f===l.id}">${esc(l.name)}<span class="kind">${H.filter(x=>x.l===l).length}</span></button>`).join('')}</div>`:''}<ul class="tdlist">${show.map(({l,i})=>`<li><label class="tdbox"><input type="checkbox" data-chg="itemToggle" data-id="${l.id}" data-i="${i.id}" aria-label="Check off ${esc(i.text)}"></label><button class="tdtext" data-act="itemEdit" data-id="${l.id}" data-i="${i.id}"><span>${esc(i.text)}</span>${!f&&LS.length>1?`<span class="lbadge">${esc(l.name)}</span>`:''}</button></li>`).join('')}</ul></div></section>`}}
+ let woP='';
+ if(woOn(d)){const w=woDay(d),L=woItems(d),dn=new Set(w.done||[]);const custom=Array.isArray(w.items);
+  woP=`<section class="tcard t-wo"><div class="throw"><h2 class="th">Workout</h2><button class="btn sm" data-act="woEdit" data-v="${d}">${ic('edit',15)}<span>Edit${custom?'':' for this day'}</span></button></div><div class="panel tpanel">${L.length?`<ul class="tdlist wolist">${L.map((x,k)=>`<li${dn.has(k)?' class="done"':''}><label><input type="checkbox" ${dn.has(k)?'checked':''} data-chg="woCheck" data-v="${d}" data-i="${k}"><span>${esc(x)}</span></label></li>`).join('')}</ul>${dn.size===L.length?'<p class="hint wodone">All done.</p>':''}`:`<p class="hint tempty">No workout set yet. Tap Edit, or set a default in Settings, under Calendar.</p>`}${custom?'<p class="hint wonote">Changed for this day.</p>':''}</div></section>`}
+ const right=['ev',...(woP?['wo']:[]),...(tdP?['td']:[]),...((wkP||pastP)?['wk']:[]),...(soonP?['soon']:[])];
+ const rows=(L,R)=>{const n=Math.max(L.length,R.length);const o=[];for(let k=0;k<n;k++)o.push('"'+(L[Math.min(k,L.length-1)])+' '+(R[Math.min(k,R.length-1)])+'"');return o.join(' ')};
+ let ga,gm;
+ if(rest){const L=right.filter(x=>x==='ev'||x==='td'),R=right.filter(x=>x!=='ev'&&x!=='td');ga='"sch sch" '+(R.length?rows(L,R):L.map(x=>'"'+x+' '+x+'"').join(' '));gm=['sch',...right].map(x=>'"'+x+'"').join(' ')}
+ else{ga=rows(['sch'],right);const m=right.filter(x=>x!=='soon');gm=[...m,'sch',...(soonP?['soon']:[])].map(x=>'"'+x+'"').join(' ')}
+ return head+`<div class="tgrid${rest?' rest':''}" style='--ga:${ga};--gm:${gm}'>${schP}${evP}${woP}${tdP}${wkP||pastP}${soonP}</div>`;
 }
 setInterval(()=>{if(S.view!=='today'||S.todayD)return;const el=document.getElementById('tclock');const n=new Date();if(el)el.textContent=fmtT(pad(n.getHours())+':'+pad(n.getMinutes()));const k=nowKey();if(S.tKey&&S.tKey!==k&&!S.modal&&!(document.activeElement&&document.activeElement.matches('input,textarea')))render();S.tKey=k},20000);
 function calDayBits(d,it){
- const cds=it.cds.map(c=>`<span class="cdmark" title="Countdown">${ic('hour',12)}<span class="t">${esc(c.title)}</span></span>`).join('');
+ const cds=it.cds.map(c=>`<span class="cdmark" title="${cdKind(c)==='bday'?'Birthday':'Countdown'}">${ic(cdIcon(c),12)}<span class="t">${esc(c.title)}</span></span>`).join('')+(woOn(d)?`<span class="cdmark womark" title="Workout day">${ic('dumbbell',12)}<span class="t">Workout</span></span>`:'');
  const chips=[...it.events.map(ev=>{const tg=tagOf(ev.tag);const dn=(ev.doneDates||[]).includes(d);return `<span class="ev${dn?' done':''}">${dn?`<span class="evcheck" style="color:${tg?tg.color:'#7A6A52'}">${ic('check',13)}</span>`:`<span class="dot" style="background:${tg?tg.color:'#7A6A52'}"></span>`}<span class="t">${ev.time?fmtT(ev.time).replace(':00','').replace(' ','').toLowerCase()+' ':''}${esc(ev.title)}</span>${ev.star?`<span class="evstar">${ic('star',11)}</span>`:''}</span>`}),
   ...it.recs.map(e=>{const tg=tagOf('recording');return `<span class="ev"><span class="dot" style="background:${tg?tg.color:'#C9A24A'}"></span><span class="t">Record ${esc(fullName(e))}</span></span>`})];
  const pubs=it.pubs.map(e=>`<span class="ev" title="Publishes">${ic('clap',13)}<span class="t">${esc(fullName(e))}</span></span>`).join('');
@@ -1233,12 +1265,13 @@ function mDay(m){
  const d=m.date;const it=itemsIn(d,d)[d]||{events:[],recs:[],pubs:[],logs:[],cds:[]};
  const li=[];
  it.events.forEach(ev=>{const tg=tagOf(ev.tag);const col=tg?tg.color:'#7A6A52';const dn=(ev.doneDates||[]).includes(d);li.push(`<li class="evli${dn?' done':''}"><button class="donebtn" data-act="evDone" data-id="${ev.id}" data-v="${d}" aria-pressed="${dn}" aria-label="${dn?'Mark as not done':'Mark as done'}" title="${dn?'Done. Click to undo':'Mark as done'}" style="--tc:${col}">${dn?ic('check',11):''}</button><button data-act="eventEdit" data-id="${ev.id}" data-v="${d}"><span class="evt">${ev.star?`<span class="evstar">${ic('star',13)}</span> `:''}${esc(ev.title)}${ev.recur?' <span class="kind">(repeats)</span>':''}</span><span class="tm">${ev.time?fmtT(ev.time):'All day'}</span></button></li>`)});
- it.cds.forEach(c=>li.push(`<li><button data-act="cdEdit" data-id="${c.id}">${ic('hour',16)}<span>Countdown: ${esc(c.title)}</span><span class="tm">Countdown</span></button></li>`));
+ it.cds.forEach(c=>li.push(`<li><button data-act="cdEdit" data-id="${c.id}">${ic(cdIcon(c),16)}<span>${cdKind(c)==='bday'?'Birthday':'Countdown'}: ${esc(c.title)}</span><span class="tm">${cdKind(c)==='bday'?'Birthday':'Countdown'}</span></button></li>`));
  it.recs.forEach(e=>li.push(`<li><button data-act="openProject" data-id="${e.projectId}"><span class="dot" style="background:${(tagOf('recording')||{}).color||'#C9A24A'}"></span><span>Record ${esc(fullName(e))}${e.sched.with?', with '+esc(e.sched.with):''}</span><span class="tm">${e.sched.time?fmtT(e.sched.time):''}</span></button></li>`));
  it.pubs.forEach(e=>li.push(`<li><button data-act="openProject" data-id="${e.projectId}">${ic('clap',16)}<span>${esc(fullName(e))} publishes</span></button></li>`));
  it.logs.forEach(l=>{const e=ep(l.epId);li.push(`<li><button data-act="openProject" data-id="${e?e.projectId:''}">${ic('check',16)}<span>${l.finished?'Finished':'Worked on'} ${esc(stageN(l.stage))}: ${esc(e?fullName(e):'removed video')}</span></button></li>`)});
+ if(woOn(d))li.push(`<li><button data-act="woGoDay" data-v="${d}">${ic('dumbbell',16)}<span>Workout day</span><span class="tm">Workout</span></button></li>`);
  return `<h2>${fmtLong(d)}</h2>${li.length?`<ul class="daylist">${li.join('')}</ul>`:'<p class="hint">Nothing on this day.</p>'}
- <div class="actions"><button class="btn" data-act="closeModal">Close</button><button class="btn primary" data-act="eventNew" data-v="${d}">${ic('plus')}<span>Add event</span></button></div>`;
+ <div class="actions"><button class="btn left" data-act="woToggle" data-v="${d}" aria-pressed="${woOn(d)}">${ic('dumbbell',16)}<span>${woOn(d)?'Workout day ✓':'Make it a workout day'}</span></button><button class="btn" data-act="closeModal">Close</button><button class="btn primary" data-act="eventNew" data-v="${d}">${ic('plus')}<span>Add event</span></button></div>`;
 }
 function mEvent(m){
  const tags=D.settings.tags;
@@ -1352,6 +1385,37 @@ const mdIn=(y,md)=>md==='02-29'&&!leap(y)?y+'-02-28':y+'-'+md;
 function cdNext(c,from){if(cdKind(c)==='once')return c.date;const md=c.date.slice(5),y=+from.slice(0,4);let d=mdIn(y,md);if(d<from)d=mdIn(y+1,md);if(d<c.date)d=c.date;if(c.until&&d>c.until){const uy=+c.until.slice(0,4);d=mdIn(uy,md);if(d>c.until)d=mdIn(uy-1,md);if(d<c.date)d=c.date}return d}
 const cdEnded=(c,t)=>cdKind(c)!=='once'&&!!c.until&&cdNext(c,t)<t;
 function cdOcc(c,a,b){if(cdKind(c)==='once')return c.date>=a&&c.date<=b?[c.date]:[];const out=[],md=c.date.slice(5);for(let y=+a.slice(0,4);y<=+b.slice(0,4);y++){const d=mdIn(y,md);if(d>=a&&d<=b&&d>=c.date&&!(c.until&&d>c.until))out.push(d)}return out}
+const cdIcon=c=>cdKind(c)==='bday'?'cake':'hour';
+/* workout days */
+const woLines=v=>String(v||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,80);
+const woDef=()=>((D.settings.workout||{}).items||[]);
+const woDay=d=>(D.workouts||{})[d];
+const woOn=d=>!!(woDay(d)&&woDay(d).on);
+const woItems=d=>{const w=woDay(d);return w&&Array.isArray(w.items)?w.items:woDef()};
+/* holidays (worked out each year, never stored) */
+function easterOf(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return y+'-'+pad(mo)+'-'+pad(da)}
+const nthDow=(y,mo,dow,n)=>{const f=new Date(y,mo-1,1);const first=1+((dow-f.getDay()+7)%7);if(n>0)return y+'-'+pad(mo)+'-'+pad(first+7*(n-1));const last=new Date(y,mo,0).getDate();const ld=new Date(y,mo-1,last).getDay();return y+'-'+pad(mo)+'-'+pad(last-((ld-dow+7)%7))};
+const HOLS=[
+ ['newyear',"New Year’s Day",y=>y+'-01-01'],
+ ['valentine',"Valentine’s Day",y=>y+'-02-14'],
+ ['ash','Ash Wednesday',y=>addD(easterOf(y),-46)],
+ ['palm','Palm Sunday',y=>addD(easterOf(y),-7)],
+ ['goodfri','Good Friday',y=>addD(easterOf(y),-2)],
+ ['easter','Easter Sunday',y=>easterOf(y)],
+ ['mother',"Mother’s Day",y=>nthDow(y,5,0,2)],
+ ['memorial','Memorial Day',y=>nthDow(y,5,1,-1)],
+ ['pentecost','Pentecost',y=>addD(easterOf(y),49)],
+ ['father',"Father’s Day",y=>nthDow(y,6,0,3)],
+ ['july4','Independence Day',y=>y+'-07-04'],
+ ['labor','Labor Day',y=>nthDow(y,9,1,1)],
+ ['reformation','Reformation Day',y=>y+'-10-31'],
+ ['thanks','Thanksgiving',y=>nthDow(y,11,4,4)],
+ ['advent','First Sunday of Advent',y=>addD(y+'-12-25',-(pd(y+'-12-25').getDay()||7)-21)],
+ ['xmaseve','Christmas Eve',y=>y+'-12-24'],
+ ['xmas','Christmas Day',y=>y+'-12-25'],
+ ['nye',"New Year’s Eve",y=>y+'-12-31']];
+const holHidden=()=>D.settings.hideHol||[];
+function holNext(t){const y=+t.slice(0,4);return HOLS.map(([id,name,f])=>{let d=f(y);if(d<t)d=f(y+1);return {id,name,d}}).sort((a,b)=>a.d.localeCompare(b.d))}
 const cdYears=(c,d)=>+d.slice(0,4)-+c.date.slice(0,4);
 const ordn=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
 const fmtDY=s=>{const d=pd(s);return MON[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.getFullYear()};
@@ -1368,10 +1432,19 @@ function vCountdowns(){
   const lab=cdLabel(c,d);const y=cdYears(c,d);
   const ended=cdEnded(c,t);const since=ended?'Ended after '+d.slice(0,4):k==='anniv'?'Since '+fmtDY(c.date)+' · '+(n===0?y:Math.max(0,y-1))+' year'+((n===0?y:y-1)===1?'':'s')+' so far':k==='bday'?'Born '+fmtDY(c.date):'';
   return `<button class="cd ${n<0?'past':''}" data-act="cdEdit" data-id="${c.id}"><span class="title">${esc(c.title)}</span>${lab?`<span class="cdk">${esc(lab)}${n===0&&k==='bday'?' today':''}</span>`:''}${ended?'<span class="cde">Ended</span>':''}<span class="n">${big}</span><span class="u">${unit?unit+', ':''}${fmtD(d)}${d.slice(0,4)!==t.slice(0,4)?', '+d.slice(0,4):''}${timed?' at '+fmtT(c.time):''}</span>${since?`<span class="u cds">${esc(since)}</span>`:''}</button>`};
+ const SECS=[['once','Events'],['bday','Birthdays'],['anniv','Anniversaries']];
+ const secHTML=SECS.map(([k,l])=>{const xs=up.filter(x=>x.k===k);return xs.length?`<h2 class="cdsec">${l}</h2><div class="cdgrid">${xs.map(card).join('')}</div>`:''}).join('');
+ const HN=holNext(t),hid=holHidden(),HS=HN.filter(h=>!hid.includes(h.id));const hOpen=!!S.open.hol;const nx=HS[0];
+ const hcard=h=>{const n=daysBetween(t,h.d);return `<div class="cd hol"><span class="title">${esc(h.name)}</span><span class="n">${n===0?'Today':n}</span><span class="u">${n===0?'':n===1?'day to go, ':'days to go, '}${fmtD(h.d)}${h.d.slice(0,4)!==t.slice(0,4)?', '+h.d.slice(0,4):''}</span></div>`};
+ const holHTML=`<div class="cdholh"><button class="toggle-h" data-act="toggleSec" data-v="hol" aria-expanded="${hOpen}"><h2>Holidays</h2><span class="count">${nx?esc(nx.name)+(daysBetween(t,nx.d)===0?' is today':' in '+daysBetween(t,nx.d)+' day'+(daysBetween(t,nx.d)===1?'':'s')):'All hidden'} · ${hOpen?'Hide':'Show'}</span></button>${hOpen?`<button class="btn sm" data-act="holPick">Choose holidays</button>`:''}</div>${hOpen?(HS.length?`<div class="cdgrid">${HS.map(hcard).join('')}</div>`:'<div class="empty-dark">Every holiday is hidden. Choose holidays to bring some back.</div>'):''}`;
  return `<div class="head"><h1>Countdowns</h1><div class="tools"><button class="btn primary" data-act="cdNew">${ic('plus')}<span>New countdown</span></button></div></div>
- ${up.length?`<div class="cdgrid">${up.map(card).join('')}</div>`:'<div class="empty-dark">No countdowns yet. Add a trip, a wedding, a birthday, or an anniversary.</div>'}
- ${past.length?`<h2 style="margin:34px 0 12px">Passed</h2><div class="cdgrid">${past.map(card).join('')}</div>`:''}`;
+ ${up.length?secHTML:'<div class="empty-dark">No countdowns yet. Add a trip, a wedding, a birthday, or an anniversary.</div>'}
+ ${holHTML}
+ ${past.length?`<h2 class="cdsec">Passed</h2><div class="cdgrid">${past.map(card).join('')}</div>`:''}`;
 }
+function mHolPick(m){const hid=holHidden();const t=today();return `<h2>Choose holidays</h2><p class="sub">Tap to show or hide. Dates are worked out for each year.</p><div class="chips" style="margin-top:12px">${holNext(t).map(h=>`<button class="chip" data-act="holT" data-v="${h.id}" aria-pressed="${!hid.includes(h.id)}">${esc(h.name)}</button>`).join('')}</div><div class="actions"><button class="btn primary" data-act="closeModal">Done</button></div>`}
+function mWoEdit(m){const def=woDef();return `<h2>Workout for ${esc(fmtLong(m.date))}</h2><label class="f" for="wo-t">One exercise or step per line</label><textarea id="wo-t" data-bind="text" rows="9" autofocus>${esc(m.text)}</textarea><p class="hint">Changes apply to this day only. Your default workout is in Settings, under Calendar.</p>
+ <div class="actions">${m.custom?`<button class="btn left" data-act="woReset">Use the default</button>`:''}<button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="woSave">Save</button></div>`}
 function mCdDelR(m){const c=D.countdowns.find(x=>x.id===m.id);if(!c)return '';const nx=cdNext(c,today());const hasPast=addD(nx,-1)>=c.date;
  return `<h2>Remove “${esc(short(c.title))}”?</h2><p>${hasPast?`You can stop it from ${esc(fmtD(nx))}, ${nx.slice(0,4)} on and keep the past years on the calendar, or delete it completely.`:'This is its first year, so removing it deletes it completely.'}</p>
  <div class="actions" style="flex-direction:column;align-items:stretch">${hasPast?`<button class="btn primary" style="background:var(--danger);border-color:var(--danger)" data-act="cdEndDo">Remove ${nx.slice(0,4)} and later</button>`:''}<button class="btn danger" data-act="cdDelAll">Delete all, past and future</button><button class="btn" data-act="mBack">Cancel</button></div>`}
@@ -1687,7 +1760,7 @@ function mBook(m){const b=RI().map[m.id];if(!b)return `<p>This book isn't in the
  ${st==='reading'&&p.start?`<p class="hint">Started ${fmtLong(p.start)}.</p>`:''}
  ${b.parts?`<label class="f">Books in this series</label><ul class="partlist">${b.parts.map((x,i)=>{const ps=bst(x.id);const pp=RP()[x.id]||{};return `<li class="pst-${ps}"><span class="pnum">${i+1}</span><span class="ptitle">${esc(x.title)}${ps==='done'?`<span class="pdrow"><label class="bauth" for="pd-${esc(x.id)}">Finished</label><input class="pdate" id="pd-${esc(x.id)}" type="date" value="${esc(pp.end||'')}" data-chg="bookDate" data-id="${esc(x.id)}"></span>`:ps==='reading'?'<span class="bauth">Reading now</span>':''}</span><span class="pchips">${[['none','Not started'],['reading','Reading'],['done','Finished']].map(([k,l])=>`<button class="chip sm" data-act="bookSet" data-id="${esc(x.id)}" data-v="${k}" aria-pressed="${ps===k}">${l}</button>`).join('')}</span></li>`}).join('')}</ul>`:''}
  ${b.parent?`<p class="hint">Part of <a href="#" data-act="bookOpen" data-id="${esc(b.parent)}">${esc(b.series)}</a>.</p>`:''}
- <div class="actions"><button class="btn primary" data-act="closeModal">Done</button></div>`}
+ <div class="actions">${S.view!=='reading'&&st!=='abandoned'?`<button class="btn left" data-act="bookShelf" data-id="${esc(b.parent||b.id)}">${ic('book',16)}<span>Show on the shelf</span></button>`:''}<button class="btn primary" data-act="closeModal">Done</button></div>`}
 function mRdFinish(m){const R=RI();
  if(!m.id){const all=[...R.afternoon,...R.evening,...R.margins,...R.ser.flatMap(s=>s.books)].filter(b=>bst(b.id)==='reading').flatMap(b=>{if(!b.parts)return [b];const r=b.parts.filter(x=>bst(x.id)==='reading');return r.length?r:[curPart(b)||b]});
   return `<h2>Finished a book</h2><p class="sub">Which one did you finish?</p>${all.length?`<ul class="daylist">${all.map(b=>`<li><button data-act="rdFinPick" data-id="${esc(b.id)}"><span class="dot" style="background:${b.col}"></span><span>${esc(b.title)}<span class="bauth">${b.parent?esc(b.series)+' · ':''}${esc(b.author||'')}</span></span><span class="tm">${b.track==='interlude'?esc(b.series):TRK[b.track]}</span></button></li>`).join('')}</ul>`:'<p class="hint">Nothing is marked as reading right now. Open a book from a shelf to start it.</p>'}<div class="actions"><button class="btn" data-act="closeModal">Cancel</button></div>`}
@@ -1870,7 +1943,8 @@ function vSettings(){
   body=`<div class="panel setcard"><h3>Today page</h3><p class="hint">Your day at a glance: events, schedule, work on the table, and what's coming up.</p><div style="margin-top:12px"><button class="chip" data-act="startTodayT" aria-pressed="${D.settings.prefs.startToday!==false}">Open the app on Today</button></div></div><div class="panel setcard"><h3>Worship Team defaults</h3>
   <div class="chips" style="gap:12px"><div style="flex:2 1 200px"><label class="f" for="w1">Sunday event name</label><input id="w1" type="text" value="${esc(W.sunTitle)}" data-chg="worship" data-k="sunTitle"></div><div style="flex:1 1 130px"><label class="f" for="w2">Sunday time</label><input id="w2" type="time" value="${esc(W.sunTime)}" data-chg="worship" data-k="sunTime"></div></div>
   <div class="chips" style="gap:12px"><div style="flex:2 1 200px"><label class="f" for="w3">Practice event name</label><input id="w3" type="text" value="${esc(W.tueTitle)}" data-chg="worship" data-k="tueTitle"></div><div style="flex:1 1 130px"><label class="f" for="w4">Tuesday practice time</label><input id="w4" type="time" value="${esc(W.tueTime)}" data-chg="worship" data-k="tueTime"></div></div>
-  <p class="hint">Changes apply to Sundays you add from now on. Events already on the calendar can be edited one at a time.</p></div>`;
+  <p class="hint">Changes apply to Sundays you add from now on. Events already on the calendar can be edited one at a time.</p></div>
+  <div class="panel setcard"><h3>Default workout</h3><p class="hint">What a workout day starts with. Make a day a workout day from the Today page or a day on the calendar; each day can then be changed on its own.</p><label class="f" for="wo-def">One exercise or step per line</label><textarea id="wo-def" rows="8" data-chg="woDefault" placeholder="Warm-up, 5 minutes&#10;Push-ups, 3 sets of 10">${esc(woDef().join('\n'))}</textarea></div>`;
  }else if(s==='general'){
   body=`<div class="panel setcard"><h3>Deleting</h3><p class="hint">Deleting always asks first for notes, events, countdowns, videos, lists and schedules.</p><div style="margin-top:12px"><button class="chip" data-act="confirmSmallT" aria-pressed="${D.settings.prefs.confirmSmall!==false}">Also ask for small things</button></div><p class="hint">Small things are list items, schedule blocks, work stages and upload checklist items. With this off they go right away, and Undo still brings them back.</p></div>`;
  }else if(s==='reading'){
@@ -1888,7 +1962,7 @@ function vSettings(){
   if(s==='test'){const n=countT(D)+testReadN();body=`<div class="panel setcard"><h3>Test mode</h3><p class="hint">While test mode is on, everything you create (videos, episodes, events, list items, notes, countdowns, tags) is marked as test data, and so is every reading change (starting, finishing, or setting aside a book, and any plan you import). Test data works like normal data but is left out of every backup you save, and you can remove all of it at once. Changes you make to things that existed before test mode are not marked; those changes stay.</p><div class="small-actions" style="margin-top:14px"><button class="btn sm ${testOn?'':'primary'}" data-act="testToggle">${testOn?'Turn test mode off':'Turn test mode on'}</button></div></div>
   <div class="panel setcard"><h3>Test data</h3><p class="hint">${n?n+' test item'+(n===1?'':'s')+' in the app.':'No test data in the app.'}</p><div class="small-actions" style="margin-top:14px"><button class="btn sm" data-act="testClear" ${n?'':'disabled'}>Remove all test data</button></div></div>`;}else
   body=`<div class="panel setcard"><h3>Sync</h3><p class="hint">${esc(syncText())}. ${(window.WBAuth&&WBAuth.email())?'Signed in as '+esc(WBAuth.email())+'. Open Workbench on another device and sign in with the same Google account to see the same data there.':'Sign in with Google to keep your computer and phone in step. Until then, everything is saved on this device only.'}</p><div class="small-actions" style="margin-top:14px">${(window.WBAuth&&WBAuth.email())?'<button class="btn sm" data-act="signOut">Sign out</button>':'<button class="btn sm primary" data-act="signIn">Sign in with Google</button>'}</div></div>
-  <div class="panel setcard"><h3>Backup</h3><p class="hint">Save a copy of everything as a file, or restore from one. Restoring replaces what's here now.</p><p class="hint" style="margin-top:6px">${D.settings.prefs.lastBackup?'Last backup: '+fmtLong(ds(new Date(D.settings.prefs.lastBackup)))+'.':'No backup saved yet.'} You’ll get a reminder if it’s been more than two weeks.</p><div class="small-actions" style="margin-top:14px"><button class="btn sm primary" data-act="exportData">Save a backup</button><label class="btn sm" for="imp" style="cursor:pointer">Restore from a backup</label><input id="imp" type="file" accept=".json,application/json" class="sr" data-chg="importFile"></div></div>`;
+  <div class="panel setcard"><h3>Backup</h3><p class="hint">Save a copy of everything as a file, or restore from one. Restoring replaces what's here now.</p><p class="hint" style="margin-top:6px">${D.settings.prefs.lastBackup?'Last backup: '+fmtLong(ds(new Date(D.settings.prefs.lastBackup)))+'.':'No backup saved yet.'}</p><div class="bkint"><label class="f" for="bk-n">Remind me to save a backup every</label><div class="chips" style="gap:10px;align-items:center"><input id="bk-n" type="number" min="1" max="365" inputmode="numeric" value="${D.settings.prefs.bkDays===0?'':bkDays()}" placeholder="14" data-chg="bkDays" style="max-width:96px" ${D.settings.prefs.bkDays===0?'disabled':''}><span class="hint" style="margin:0">days</span><button class="chip sm" data-act="bkOffT" aria-pressed="${D.settings.prefs.bkDays===0}">No reminders</button></div></div><div class="small-actions" style="margin-top:14px"><button class="btn sm primary" data-act="exportData">Save a backup</button><label class="btn sm" for="imp" style="cursor:pointer">Restore from a backup</label><input id="imp" type="file" accept=".json,application/json" class="sr" data-chg="importFile"></div></div>`;
  }
  return `<div class="head"><h1>Settings</h1></div><div class="chips dark" style="margin-bottom:20px">${secs.map(([k,l])=>`<button class="chip" data-act="setSec" data-v="${k}" aria-pressed="${s===k}">${l}</button>`).join('')}</div><div style="max-width:760px">${body}</div>`;
 }
@@ -2044,7 +2118,7 @@ const A={
  worshipOpen(){openModal({type:'worship',y:S.cal.y,m:S.cal.m,sel:[]})},
  wsMove({v}){const m=S.modal;m.m+=Number(v);if(m.m<0){m.m=11;m.y--}if(m.m>11){m.m=0;m.y++}renderModal()},
  wsToggle({v}){const s=S.modal.sel;const i=s.indexOf(v);i<0?s.push(v):s.splice(i,1);renderModal()},
- wsSave(){const W=D.settings.worship;const exists=(t,d)=>D.events.some(e=>!e.recur&&e.title===t&&e.date===d);let n=0;
+ wsSave(){const W=D.settings.worship;const exists=(t,d)=>D.events.some(e=>!e.recur&&String(e.title).toLowerCase()===String(t).toLowerCase()&&e.date===d);let n=0;
   S.modal.sel.sort().forEach(s=>{const tue=addD(s,-5);if(!exists(W.sunTitle,s)){D.events.push({id:uid(),title:W.sunTitle,date:s,time:W.sunTime,tag:'church',note:'',recur:null,exceptions:[]});n++}if(!exists(W.tueTitle,tue)){D.events.push({id:uid(),title:W.tueTitle,date:tue,time:W.tueTime,tag:'church',note:'',recur:null,exceptions:[]})}});
   S.modal=null;commit();toast(n?'Added '+n+' Sunday'+(n>1?'s':'')+' with practices':'Those Sundays were already on the calendar')},
  calFilter(){openModal({type:'calFilter',narrow:true})},
@@ -2112,7 +2186,16 @@ const A={
  ntManage(){openModal({type:'ntManage'})},
  ntColor({id,v}){const t=ntOf(id);if(t){t.color=v;commit()}},
  ntDel({id}){const t=ntOf(id);if(!t)return;const n=D.notes.filter(x=>(x.tags||[]).includes(id)).length;askDel('Delete the “'+short(t.name)+'” tag?',n?'The '+n+' note'+(n===1?'':'s')+' with this tag stay; they just lose the tag.':'No notes use it.',()=>{D.settings.noteTags=noteTags().filter(x=>x.id!==id);D.notes.forEach(x=>{if(x.tags){x.tags=x.tags.filter(y=>y!==id);if(!x.tags.length)delete x.tags}});if(S.qnF===id)S.qnF='';S.modal={type:'ntManage'};commit()},{back:S.modal})},
- bkLater(){try{localStorage.setItem('wb-bk-snooze',String(Date.now()+3*864e5))}catch(e){}render()},
+ holPick(){openModal({type:'holPick',narrow:true})},
+ holT({v}){const a=D.settings.hideHol=(D.settings.hideHol||[]).slice();const i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);if(!a.length)delete D.settings.hideHol;commit()},
+ woToggle({v}){const d=v||S.todayD||today();D.workouts=D.workouts||{};if(woOn(d)){delete D.workouts[d];if(!Object.keys(D.workouts).length)delete D.workouts}else D.workouts[d]={on:true};commit()},
+ woEdit({v}){const w=woDay(v);openModal({type:'woEdit',narrow:true,date:v,text:woItems(v).join('\n'),custom:!!(w&&Array.isArray(w.items))})},
+ woSave(){const m=S.modal;const w=woDay(m.date);if(!w){S.modal=null;return render()}const L=woLines(m.text);if(JSON.stringify(L)===JSON.stringify(woDef()))delete w.items;else w.items=L;delete w.done;S.modal=null;commit()},
+ woReset(){const m=S.modal;const w=woDay(m.date);S.modal=null;if(w){delete w.items;delete w.done}commit()},
+ woGoDay({v}){S.modal=null;S.view='today';S.todayD=v===today()?null:v;render();window.scrollTo(0,0)},
+ bookShelf({id}){const b=RI().map[id];if(!b)return;const tab=b.track==='interlude'?'interludes':b.track;S.modal=null;S.planEdit=false;S.view='reading';S.rdTab=tab;render();requestAnimationFrame(()=>{const el=document.querySelector(`.wall [data-act=bookOpen][data-id="${CSS.escape(id)}"]`);if(!el){toast('That book isn’t on a shelf right now');return}el.scrollIntoView({block:'center',inline:'center'});el.classList.remove('spot');void el.offsetWidth;el.classList.add('spot');setTimeout(()=>el.classList.remove('spot'),2600)})},
+ bkOffT(){const P=D.settings.prefs;if(P.bkDays===0)delete P.bkDays;else P.bkDays=0;commit()},
+ bkLater(){try{localStorage.setItem('wb-bk-snooze',String(Date.now()+Math.min(3,bkDays())*864e5))}catch(e){}render()},
  evSeeCal(){const m=S.modal;const e=D.events.find(x=>x.id===m.id);if(!e)return;const t=today();let d=m.occ||e.date;if(!m.occ&&e.recur){d=occ(e,t,addD(t,800))[0]||occ(e,e.date,t).pop()||e.date}const dt=pd(d);S.modal=null;S.view='calendar';S.cal={y:dt.getFullYear(),m:dt.getMonth()};S.wk=sunOf(d);render();A.dayOpen({v:d})},
  consGo({id}){if(S.modal)S.modal=null;S.view='reading';S.rdTab='consider';render();requestAnimationFrame(()=>{const el=document.getElementById('cons-'+id);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}})},
  todayMove({v}){const t=today();if(+v===0)S.todayD=null;else{const d=addD(S.todayD||t,+v);S.todayD=d===t?null:d}render();window.scrollTo(0,0)},
@@ -2249,6 +2332,9 @@ const CHG={
  chName(t){const v=t.value.trim();if(v){chan(t.dataset.id).name=v;commit()}},
  tagName(t){const v=t.value.trim();if(v){tagOf(t.dataset.id).name=v;commit()}},
  worship(t){D.settings.worship[t.dataset.k]=t.value;commit()},
+ woCheck(t){const w=woDay(t.dataset.v);if(!w)return;const i=+t.dataset.i;const a=new Set(w.done||[]);if(t.checked)a.add(i);else a.delete(i);if(a.size)w.done=[...a].sort((x,y)=>x-y);else delete w.done;commit()},
+ bkDays(t){const n=Math.round(+t.value);if(!(n>=1)){t.value=bkDays();return}D.settings.prefs.bkDays=Math.min(365,n);commit()},
+ woDefault(t){D.settings.workout={items:woLines(t.value)};commit()},
  importFile(t){const f=t.files&&t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!data||!data.settings||!Array.isArray(data.projects))throw 0;openModal({type:'confirm',narrow:true,title:'Restore this backup?',text:'Everything currently in the app will be replaced by the backup from '+(data.updatedAt?fmtD(ds(new Date(data.updatedAt))):'the file')+'.',yes:'Restore',run:'importDo',data})}catch(e){toast('That file isn’t a Workbench backup')}};r.readAsText(f);t.value=''}
 };
 
