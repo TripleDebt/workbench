@@ -371,7 +371,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 @media (hover:hover){.tdlist .tdtext:hover{background:rgba(90,65,48,.08)}}
 .wolist li.done label span{text-decoration:line-through;opacity:.6}
 .wodone,.wonote{margin:8px 0 2px;font-size:13px}
-.cdmark.womark{color:#3F6B4A}
+.cdmark.womark{color:#3F6B4A}.cdmark.holmark{color:#A0582A}.holic{display:inline-flex;color:#A0582A}
 .cdsec{margin:30px 0 12px}.cdsec:first-of-type{margin-top:6px}
 .cdholh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 12px}.cdholh .toggle-h{flex:1 1 auto;margin:0}
 .cd.hol{cursor:default}
@@ -577,6 +577,7 @@ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
 list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
 cake:'<path d="M4 21h16M5 21v-6.5A1.5 1.5 0 0 1 6.5 13h11a1.5 1.5 0 0 1 1.5 1.5V21M5 17.2c1.2.9 2.4.9 3.5 0s2.3-.9 3.5 0 2.3.9 3.5 0 2.3-.9 3.5 0M8.5 13v-2.5M12 13v-2.5M15.5 13v-2.5M8.5 7.6c-.7-.6-.7-1.4 0-2.3.7.9.7 1.7 0 2.3zM12 7.6c-.7-.6-.7-1.4 0-2.3.7.9.7 1.7 0 2.3zM15.5 7.6c-.7-.6-.7-1.4 0-2.3.7.9.7 1.7 0 2.3z"/>',
+holiday:'<path d="M12 2.5v4.5M12 17v4.5M2.5 12H7M17 12h4.5M5.3 5.3l3.2 3.2M15.5 15.5l3.2 3.2M5.3 18.7l3.2-3.2M15.5 8.5l3.2-3.2"/><circle cx="12" cy="12" r="1.6"/>',
 dumbbell:'<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
 hour:'<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
 book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
@@ -653,6 +654,7 @@ function describeChange(A,B){
   if(k==='startToday'){add('“Open on Today” turned '+(pb.startToday===false?'off':'on'));break}
   if(k==='wood'){add('Wood style changed');break}
   if(k==='lastBackup'){add('Backup saved');break}
+  if(k==='showHol'){add('Holidays '+(pb.showHol===false?'hidden on':'shown on')+' the calendar');break}
   if(k==='bkDays'){add(pb.bkDays===0?'Backup reminders turned off':pb.bkDays==null?'Backup reminders turned on':'Backup reminder set to every '+pb.bkDays+' days');break}
   if(/^show|hiddenTags/.test(k)){add('Calendar filter changed');break}
   add('A setting changed');break}
@@ -1134,6 +1136,7 @@ function itemsIn(a,b){
 function upLoad(){if(S.upLoaded)return;S.upLoaded=1;try{const o=JSON.parse(localStorage.getItem('wb-up')||'{}');S.upF=o.f||'all';S.upN=o.n||7;S.upC=!!o.c}catch(e){S.upF='all';S.upN=7}}
 function upSave(){try{localStorage.setItem('wb-up',JSON.stringify({f:S.upF,n:S.upN,c:S.upC}))}catch(e){}}
 function upItems(a,b){const out=[];
+ for(const h of holOcc(a,b))out.push({d:h.d,t:'',ic:'holiday',title:h.name,col:'#B0703A',lab:'Holiday',f:['hol'],act:`data-act="go" data-v="countdowns"`});
  for(const c of D.countdowns)for(const d of cdOcc(c,a,b))out.push({d,t:cdKind(c)==='once'&&c.time||'',ic:cdIcon(c),title:'Countdown: '+c.title+(cdKind(c)!=='once'?' ('+cdLabel(c,d).toLowerCase()+')':''),col:'#C9A24A',lab:'Countdown',f:['cd'],act:`data-act="cdEdit" data-id="${c.id}"`});
  for(const ev of D.events)for(const d of occ(ev,a,b)){const tg=tagOf(ev.tag);out.push({d,ev:ev.id,t:ev.time||'',title:ev.title,star:ev.star,done:(ev.doneDates||[]).includes(d),col:tg?tg.color:'#7A6A52',lab:tg?tg.name:'',f:tg?['t:'+tg.id]:[],act:`data-act="eventEdit" data-id="${ev.id}" data-v="${d}"`})}
  for(const e of D.episodes){const p=proj(e.projectId);if(!p)continue;const ch=chan(p.channel);
@@ -1202,7 +1205,7 @@ function vToday(){
 }
 setInterval(()=>{if(S.view!=='today'||S.todayD)return;const el=document.getElementById('tclock');const n=new Date();if(el)el.textContent=fmtT(pad(n.getHours())+':'+pad(n.getMinutes()));const k=nowKey();if(S.tKey&&S.tKey!==k&&!S.modal&&!(document.activeElement&&document.activeElement.matches('input,textarea')))render();S.tKey=k},20000);
 function calDayBits(d,it){
- const cds=it.cds.map(c=>`<span class="cdmark" title="${cdKind(c)==='bday'?'Birthday':'Countdown'}">${ic(cdIcon(c),12)}<span class="t">${esc(c.title)}</span></span>`).join('')+(woOn(d)?`<span class="cdmark womark" title="Workout day">${ic('dumbbell',12)}<span class="t">Workout</span></span>`:'');
+ const cds=holOcc(d,d).map(h=>`<span class="cdmark holmark" title="Holiday">${ic('holiday',12)}<span class="t">${esc(h.name)}</span></span>`).join('')+it.cds.map(c=>`<span class="cdmark" title="${cdKind(c)==='bday'?'Birthday':'Countdown'}">${ic(cdIcon(c),12)}<span class="t">${esc(c.title)}</span></span>`).join('')+(woOn(d)?`<span class="cdmark womark" title="Workout day">${ic('dumbbell',12)}<span class="t">Workout</span></span>`:'');
  const chips=[...it.events.map(ev=>{const tg=tagOf(ev.tag);const dn=(ev.doneDates||[]).includes(d);return `<span class="ev${dn?' done':''}">${dn?`<span class="evcheck" style="color:${tg?tg.color:'#7A6A52'}">${ic('check',13)}</span>`:`<span class="dot" style="background:${tg?tg.color:'#7A6A52'}"></span>`}<span class="t">${ev.time?fmtT(ev.time).replace(':00','').replace(' ','').toLowerCase()+' ':''}${esc(ev.title)}</span>${ev.star?`<span class="evstar">${ic('star',11)}</span>`:''}</span>`}),
   ...it.recs.map(e=>{const tg=tagOf('recording');return `<span class="ev"><span class="dot" style="background:${tg?tg.color:'#C9A24A'}"></span><span class="t">Record ${esc(fullName(e))}</span></span>`})];
  const pubs=it.pubs.map(e=>`<span class="ev" title="Publishes">${ic('clap',13)}<span class="t">${esc(fullName(e))}</span></span>`).join('');
@@ -1217,7 +1220,7 @@ function wkTitle(a,b){const A=pd(a),B=pd(b);const ma=MON[A.getMonth()].slice(0,3
  return `${ma} ${A.getDate()} – ${B.getDate()}, ${B.getFullYear()}`}
 function vCalWeek(){
  const a=S.wk||(S.wk=sunOf(today()));const b=addD(a,6);const map=itemsIn(a,b);const t=today();
- const P=D.settings.prefs;const fon=P.hiddenTags.length||!P.showLogs||!P.showRec||!P.showPub||P.showCd===false;
+ const P=D.settings.prefs;const fon=P.hiddenTags.length||!P.showLogs||!P.showRec||!P.showPub||P.showCd===false||P.showHol===false;
  let cells='';
  for(let i=0;i<7;i++){
   const d=addD(a,i);const dt=pd(d);const it=map[d]||{events:[],recs:[],pubs:[],logs:[],cds:[]};
@@ -1241,7 +1244,7 @@ function vCalendar(){
  const {y,m}=S.cal;const first=new Date(y,m,1);const dim=new Date(y,m+1,0).getDate();
  const total=Math.ceil((first.getDay()+dim)/7)*7;const start=new Date(y,m,1-first.getDay());
  const a=ds(start);const b=addD(a,total-1);const map=itemsIn(a,b);const t=today();
- const P=D.settings.prefs;const fon=P.hiddenTags.length||!P.showLogs||!P.showRec||!P.showPub||P.showCd===false;
+ const P=D.settings.prefs;const fon=P.hiddenTags.length||!P.showLogs||!P.showRec||!P.showPub||P.showCd===false||P.showHol===false;
  let cells='';
  for(let i=0;i<total;i++){
   const d=addD(a,i);const dt=pd(d);const it=map[d]||{events:[],recs:[],pubs:[],logs:[],cds:[]};
@@ -1269,6 +1272,7 @@ function mDay(m){
  it.recs.forEach(e=>li.push(`<li><button data-act="openProject" data-id="${e.projectId}"><span class="dot" style="background:${(tagOf('recording')||{}).color||'#C9A24A'}"></span><span>Record ${esc(fullName(e))}${e.sched.with?', with '+esc(e.sched.with):''}</span><span class="tm">${e.sched.time?fmtT(e.sched.time):''}</span></button></li>`));
  it.pubs.forEach(e=>li.push(`<li><button data-act="openProject" data-id="${e.projectId}">${ic('clap',16)}<span>${esc(fullName(e))} publishes</span></button></li>`));
  it.logs.forEach(l=>{const e=ep(l.epId);li.push(`<li><button data-act="openProject" data-id="${e?e.projectId:''}">${ic('check',16)}<span>${l.finished?'Finished':'Worked on'} ${esc(stageN(l.stage))}: ${esc(e?fullName(e):'removed video')}</span></button></li>`)});
+ holOcc(d,d).forEach(h=>li.push(`<li><button data-act="go" data-v="countdowns"><span class="holic">${ic('holiday',16)}</span><span>${esc(h.name)}</span><span class="tm">Holiday</span></button></li>`));
  if(woOn(d))li.push(`<li><button data-act="woGoDay" data-v="${d}">${ic('dumbbell',16)}<span>Workout day</span><span class="tm">Workout</span></button></li>`);
  return `<h2>${fmtLong(d)}</h2>${li.length?`<ul class="daylist">${li.join('')}</ul>`:'<p class="hint">Nothing on this day.</p>'}
  <div class="actions"><button class="btn left" data-act="woToggle" data-v="${d}" aria-pressed="${woOn(d)}">${ic('dumbbell',16)}<span>${woOn(d)?'Workout day ✓':'Make it a workout day'}</span></button><button class="btn" data-act="closeModal">Close</button><button class="btn primary" data-act="eventNew" data-v="${d}">${ic('plus')}<span>Add event</span></button></div>`;
@@ -1295,7 +1299,7 @@ function mWorship(m){
  <div class="actions"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="wsSave" ${m.sel.length?'':'disabled'}>Add ${m.sel.length||''} Sunday${m.sel.length===1?'':'s'}</button></div>`;
 }
 function mCalFilter(){const P=D.settings.prefs;return `<h2>Filter</h2><label class="f">Show tags</label><div class="chips">${D.settings.tags.map(t=>`<button class="chip" data-act="cfTag" data-v="${t.id}" aria-pressed="${!P.hiddenTags.includes(t.id)}"><span class="dot" style="background:${t.color}"></span>${esc(t.name)}</button>`).join('')}</div>
- <label class="f">Also show</label><div class="chips"><button class="chip" data-act="cfPref" data-v="showRec" aria-pressed="${P.showRec}">Scheduled recordings</button><button class="chip" data-act="cfPref" data-v="showPub" aria-pressed="${P.showPub}">${ic('clap',15)}Publish dates</button><button class="chip" data-act="cfPref" data-v="showLogs" aria-pressed="${P.showLogs}">Work logs</button><button class="chip" data-act="cfCd" aria-pressed="${P.showCd!==false}">${ic('hour',15)}Countdowns</button></div>
+ <label class="f">Also show</label><div class="chips"><button class="chip" data-act="cfPref" data-v="showRec" aria-pressed="${P.showRec}">Scheduled recordings</button><button class="chip" data-act="cfPref" data-v="showPub" aria-pressed="${P.showPub}">${ic('clap',15)}Publish dates</button><button class="chip" data-act="cfPref" data-v="showLogs" aria-pressed="${P.showLogs}">Work logs</button><button class="chip" data-act="cfCd" aria-pressed="${P.showCd!==false}">${ic('hour',15)}Countdowns</button><button class="chip" data-act="cfHol" aria-pressed="${P.showHol!==false}">${ic('holiday',15)}Holidays</button></div>
  <div class="actions"><button class="btn primary" data-act="closeModal">Done</button></div>`}
 
 function mStar(){
@@ -1415,6 +1419,7 @@ const HOLS=[
  ['xmas','Christmas Day',y=>y+'-12-25'],
  ['nye',"New Year’s Eve",y=>y+'-12-31']];
 const holHidden=()=>D.settings.hideHol||[];
+function holOcc(a,b){const out=[];if(D.settings.prefs.showHol===false)return out;const hid=holHidden();for(let y=+a.slice(0,4);y<=+b.slice(0,4);y++)for(const [id,name,f] of HOLS){if(hid.includes(id))continue;const d=f(y);if(d>=a&&d<=b)out.push({id,name,d})}return out.sort((x,y)=>x.d.localeCompare(y.d))}
 function holNext(t){const y=+t.slice(0,4);return HOLS.map(([id,name,f])=>{let d=f(y);if(d<t)d=f(y+1);return {id,name,d}}).sort((a,b)=>a.d.localeCompare(b.d))}
 const cdYears=(c,d)=>+d.slice(0,4)-+c.date.slice(0,4);
 const ordn=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
@@ -2186,6 +2191,7 @@ const A={
  ntManage(){openModal({type:'ntManage'})},
  ntColor({id,v}){const t=ntOf(id);if(t){t.color=v;commit()}},
  ntDel({id}){const t=ntOf(id);if(!t)return;const n=D.notes.filter(x=>(x.tags||[]).includes(id)).length;askDel('Delete the “'+short(t.name)+'” tag?',n?'The '+n+' note'+(n===1?'':'s')+' with this tag stay; they just lose the tag.':'No notes use it.',()=>{D.settings.noteTags=noteTags().filter(x=>x.id!==id);D.notes.forEach(x=>{if(x.tags){x.tags=x.tags.filter(y=>y!==id);if(!x.tags.length)delete x.tags}});if(S.qnF===id)S.qnF='';S.modal={type:'ntManage'};commit()},{back:S.modal})},
+ cfHol(){const P=D.settings.prefs;if(P.showHol===false)delete P.showHol;else P.showHol=false;commit()},
  holPick(){openModal({type:'holPick',narrow:true})},
  holT({v}){const a=D.settings.hideHol=(D.settings.hideHol||[]).slice();const i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);if(!a.length)delete D.settings.hideHol;commit()},
  woToggle({v}){const d=v||S.todayD||today();D.workouts=D.workouts||{};if(woOn(d)){delete D.workouts[d];if(!Object.keys(D.workouts).length)delete D.workouts}else D.workouts[d]={on:true};commit()},
