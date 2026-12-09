@@ -414,7 +414,7 @@ button.gtag{cursor:pointer}
 .lchip.dir{background:#2C584B;color:#F3EBDC;border-color:#2C584B}.lchip.ind{border:1.5px dashed #2C584B;color:#2C584B;background:transparent}
 .wopanel h3{display:flex;align-items:center;gap:8px}
 .wodone,.wonote{margin:8px 0 2px;font-size:13px}
-.cdmark.womark{color:#3F6B4A}.cdmark.holmark{color:#A0582A}.holic{display:inline-flex;color:#A0582A}
+.cdmark.womark{color:#3F6B4A}.cdmark.holmark{color:#A0582A}.holic{display:inline-flex;color:#A0582A}.cdmark.gmark{color:#2C584B}.cdmark.gmdone .t{text-decoration:line-through;opacity:.6}.gic{display:inline-flex;color:#2C584B}
 .cdsec{margin:30px 0 12px}.cdsec:first-of-type{margin-top:6px}
 .cdholh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 12px}.cdholh .toggle-h{flex:1 1 auto;margin:0}
 .cd.hol{cursor:default}
@@ -699,6 +699,7 @@ function describeChange(A,B){
   if(k==='startToday'){add('“Open on Today” turned '+(pb.startToday===false?'off':'on'));break}
   if(k==='wood'){add('Wood style changed');break}
   if(k==='lastBackup'){add('Backup saved');break}
+  if(k==='showGoals'){add('Goals '+(pb.showGoals===false?'hidden on':'shown on')+' the calendar');break}
   if(k==='showHol'){add('Holidays '+(pb.showHol===false?'hidden on':'shown on')+' the calendar');break}
   if(k==='bkDays'){add(pb.bkDays===0?'Backup reminders turned off':pb.bkDays==null?'Backup reminders turned on':'Backup reminder set to every '+pb.bkDays+' days');break}
   if(/^show|hiddenTags/.test(k)){add('Calendar filter changed');break}
@@ -1185,6 +1186,7 @@ function upLoad(){if(S.upLoaded)return;S.upLoaded=1;try{const o=JSON.parse(local
 function upSave(){try{localStorage.setItem('wb-up',JSON.stringify({f:S.upF,n:S.upN,c:S.upC}))}catch(e){}}
 function upItems(a,b){const out=[];
  if(a===b&&woOn(a))for(const d of [a])out.push({d,t:'',ic:'dumbbell',title:'Workout',col:'#3F6B4A',lab:'Workout',done:woAllDone(d),f:['wo'],act:`data-act="woOpen" data-v="${d}"`});
+ for(const x of goalOcc(a,b))out.push({d:x.d,t:'',ic:x.kind==='goal'?'flag':'check',title:x.kind==='goal'?'Goal: '+x.title:x.title+' ('+x.of+')',col:'#2C584B',lab:x.kind==='goal'?'Goal':'Step',done:x.done,f:['goal'],act:`data-act="${x.k==='f'?'focOpen':'goalOpen'}" data-id="${x.id}"`});
  for(const h of holOcc(a,b))out.push({d:h.d,t:'',ic:'holiday',title:h.name,col:'#B0703A',lab:'Holiday',f:['hol'],act:`data-act="go" data-v="countdowns"`});
  for(const c of D.countdowns)for(const d of cdOcc(c,a,b))out.push({d,t:cdKind(c)==='once'&&c.time||'',ic:cdIcon(c),title:'Countdown: '+c.title+(cdKind(c)!=='once'?' ('+cdLabel(c,d).toLowerCase()+')':''),col:'#C9A24A',lab:'Countdown',f:['cd'],act:`data-act="cdEdit" data-id="${c.id}"`});
  for(const ev of D.events)for(const d of occ(ev,a,b)){const tg=tagOf(ev.tag);out.push({d,ev:ev.id,t:ev.time||'',title:ev.title,star:ev.star,done:(ev.doneDates||[]).includes(d),col:tg?tg.color:'#7A6A52',lab:tg?tg.name:'',f:tg?['t:'+tg.id]:[],act:`data-act="eventEdit" data-id="${ev.id}" data-v="${d}"`})}
@@ -1254,7 +1256,7 @@ function vToday(){
 }
 setInterval(()=>{if(S.view!=='today'||S.todayD)return;const el=document.getElementById('tclock');const n=new Date();if(el)el.textContent=fmtT(pad(n.getHours())+':'+pad(n.getMinutes()));const k=nowKey();if(S.tKey&&S.tKey!==k&&!S.modal&&!(document.activeElement&&document.activeElement.matches('input,textarea')))render();S.tKey=k},20000);
 function calDayBits(d,it){
- const cds=holOcc(d,d).map(h=>`<span class="cdmark holmark" title="Holiday">${ic('holiday',12)}<span class="t">${esc(h.name)}</span></span>`).join('')+it.cds.map(c=>`<span class="cdmark" title="${cdKind(c)==='bday'?'Birthday':'Countdown'}">${ic(cdIcon(c),12)}<span class="t">${esc(c.title)}</span></span>`).join('');
+ const cds=goalOcc(d,d).map(x=>`<span class="cdmark gmark${x.done?' gmdone':''}" title="${x.kind==='goal'?'Goal target date':'Step toward '+esc(x.of)}">${ic(x.kind==='goal'?'flag':'check',12)}<span class="t">${esc(x.title)}</span></span>`).join('')+holOcc(d,d).map(h=>`<span class="cdmark holmark" title="Holiday">${ic('holiday',12)}<span class="t">${esc(h.name)}</span></span>`).join('')+it.cds.map(c=>`<span class="cdmark" title="${cdKind(c)==='bday'?'Birthday':'Countdown'}">${ic(cdIcon(c),12)}<span class="t">${esc(c.title)}</span></span>`).join('');
  const chips=[...it.events.map(ev=>{const tg=tagOf(ev.tag);const dn=(ev.doneDates||[]).includes(d);return `<span class="ev${dn?' done':''}">${dn?`<span class="evcheck" style="color:${tg?tg.color:'#7A6A52'}">${ic('check',13)}</span>`:`<span class="dot" style="background:${tg?tg.color:'#7A6A52'}"></span>`}<span class="t">${ev.time?fmtT(ev.time).replace(':00','').replace(' ','').toLowerCase()+' ':''}${esc(ev.title)}</span>${ev.star?`<span class="evstar">${ic('star',11)}</span>`:''}</span>`}),
   ...it.recs.map(e=>{const tg=tagOf('recording');return `<span class="ev"><span class="dot" style="background:${tg?tg.color:'#C9A24A'}"></span><span class="t">Record ${esc(fullName(e))}</span></span>`})];
  const pubs=it.pubs.map(e=>`<span class="ev" title="Publishes">${ic('clap',13)}<span class="t">${esc(fullName(e))}</span></span>`).join('');
@@ -1269,7 +1271,7 @@ function wkTitle(a,b){const A=pd(a),B=pd(b);const ma=MON[A.getMonth()].slice(0,3
  return `${ma} ${A.getDate()} – ${B.getDate()}, ${B.getFullYear()}`}
 function vCalWeek(){
  const a=S.wk||(S.wk=sunOf(today()));const b=addD(a,6);const map=itemsIn(a,b);const t=today();
- const P=D.settings.prefs;const fon=P.hiddenTags.length||!P.showLogs||!P.showRec||!P.showPub||P.showCd===false||P.showHol===false;
+ const P=D.settings.prefs;const fon=P.hiddenTags.length||!P.showLogs||!P.showRec||!P.showPub||P.showCd===false||P.showHol===false||P.showGoals===false;
  let cells='';
  for(let i=0;i<7;i++){
   const d=addD(a,i);const dt=pd(d);const it=map[d]||{events:[],recs:[],pubs:[],logs:[],cds:[]};
@@ -1293,7 +1295,7 @@ function vCalendar(){
  const {y,m}=S.cal;const first=new Date(y,m,1);const dim=new Date(y,m+1,0).getDate();
  const total=Math.ceil((first.getDay()+dim)/7)*7;const start=new Date(y,m,1-first.getDay());
  const a=ds(start);const b=addD(a,total-1);const map=itemsIn(a,b);const t=today();
- const P=D.settings.prefs;const fon=P.hiddenTags.length||!P.showLogs||!P.showRec||!P.showPub||P.showCd===false||P.showHol===false;
+ const P=D.settings.prefs;const fon=P.hiddenTags.length||!P.showLogs||!P.showRec||!P.showPub||P.showCd===false||P.showHol===false||P.showGoals===false;
  let cells='';
  for(let i=0;i<total;i++){
   const d=addD(a,i);const dt=pd(d);const it=map[d]||{events:[],recs:[],pubs:[],logs:[],cds:[]};
@@ -1321,6 +1323,7 @@ function mDay(m){
  it.recs.forEach(e=>li.push(`<li><button data-act="openProject" data-id="${e.projectId}"><span class="dot" style="background:${(tagOf('recording')||{}).color||'#C9A24A'}"></span><span>Record ${esc(fullName(e))}${e.sched.with?', with '+esc(e.sched.with):''}</span><span class="tm">${e.sched.time?fmtT(e.sched.time):''}</span></button></li>`));
  it.pubs.forEach(e=>li.push(`<li><button data-act="openProject" data-id="${e.projectId}">${ic('clap',16)}<span>${esc(fullName(e))} publishes</span></button></li>`));
  it.logs.forEach(l=>{const e=ep(l.epId);li.push(`<li><button data-act="openProject" data-id="${e?e.projectId:''}">${ic('check',16)}<span>${l.finished?'Finished':'Worked on'} ${esc(stageN(l.stage))}: ${esc(e?fullName(e):'removed video')}</span></button></li>`)});
+ goalOcc(d,d).forEach(x=>li.push(`<li><button data-act="${x.k==='f'?'focOpen':'goalOpen'}" data-id="${x.id}"><span class="gic">${ic(x.kind==='goal'?'flag':'check',16)}</span><span${x.done?' style="text-decoration:line-through;opacity:.6"':''}>${x.kind==='goal'?'Goal: ':''}${esc(x.title)}${x.kind==='step'?`<span class="lnote">${esc(x.of)}</span>`:''}</span><span class="tm">${x.kind==='goal'?'Goal':'Step'}</span></button></li>`));
  holOcc(d,d).forEach(h=>li.push(`<li><button data-act="go" data-v="countdowns"><span class="holic">${ic('holiday',16)}</span><span>${esc(h.name)}</span><span class="tm">Holiday</span></button></li>`));
  return `<h2>${fmtLong(d)}</h2>${li.length?`<ul class="daylist">${li.join('')}</ul>`:'<p class="hint">Nothing on this day.</p>'}
  <div class="actions"><button class="btn" data-act="closeModal">Close</button><button class="btn primary" data-act="eventNew" data-v="${d}">${ic('plus')}<span>Add event</span></button></div>`;
@@ -1347,7 +1350,7 @@ function mWorship(m){
  <div class="actions"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="wsSave" ${m.sel.length?'':'disabled'}>Add ${m.sel.length||''} Sunday${m.sel.length===1?'':'s'}</button></div>`;
 }
 function mCalFilter(){const P=D.settings.prefs;return `<h2>Filter</h2><label class="f">Show tags</label><div class="chips">${D.settings.tags.map(t=>`<button class="chip" data-act="cfTag" data-v="${t.id}" aria-pressed="${!P.hiddenTags.includes(t.id)}"><span class="dot" style="background:${t.color}"></span>${esc(t.name)}</button>`).join('')}</div>
- <label class="f">Also show</label><div class="chips"><button class="chip" data-act="cfPref" data-v="showRec" aria-pressed="${P.showRec}">Scheduled recordings</button><button class="chip" data-act="cfPref" data-v="showPub" aria-pressed="${P.showPub}">${ic('clap',15)}Publish dates</button><button class="chip" data-act="cfPref" data-v="showLogs" aria-pressed="${P.showLogs}">Work logs</button><button class="chip" data-act="cfCd" aria-pressed="${P.showCd!==false}">${ic('hour',15)}Countdowns</button><button class="chip" data-act="cfHol" aria-pressed="${P.showHol!==false}">${ic('holiday',15)}Holidays</button></div>
+ <label class="f">Also show</label><div class="chips"><button class="chip" data-act="cfPref" data-v="showRec" aria-pressed="${P.showRec}">Scheduled recordings</button><button class="chip" data-act="cfPref" data-v="showPub" aria-pressed="${P.showPub}">${ic('clap',15)}Publish dates</button><button class="chip" data-act="cfPref" data-v="showLogs" aria-pressed="${P.showLogs}">Work logs</button><button class="chip" data-act="cfCd" aria-pressed="${P.showCd!==false}">${ic('hour',15)}Countdowns</button><button class="chip" data-act="cfHol" aria-pressed="${P.showHol!==false}">${ic('holiday',15)}Holidays</button><button class="chip" data-act="cfGoals" aria-pressed="${P.showGoals!==false}">${ic('flag',15)}Goals and steps</button></div>
  <div class="actions"><button class="btn primary" data-act="closeModal">Done</button></div>`}
 
 function mStar(){
@@ -1544,6 +1547,10 @@ const HOLS=[
  ['xmas','Christmas Day',y=>y+'-12-25'],
  ['nye',"New Year’s Eve",y=>y+'-12-31']];
 const holHidden=()=>D.settings.hideHol||[];
+function goalOcc(a,b){const out=[];if(D.settings.prefs.showGoals===false)return out;
+ for(const g of D.goals||[]){if(g.date&&g.date>=a&&g.date<=b)out.push({d:g.date,kind:'goal',title:g.title||'Untitled goal',k:'g',id:g.id});for(const st of g.steps||[])if(st.date&&st.date>=a&&st.date<=b)out.push({d:st.date,kind:'step',title:st.label||'Untitled step',of:g.title||'Untitled goal',k:'g',id:g.id,done:!!st.done})}
+ for(const f of D.focuses||[])for(const st of f.steps||[])if(st.date&&st.date>=a&&st.date<=b)out.push({d:st.date,kind:'step',title:st.label||'Untitled step',of:f.title||'Untitled focus',k:'f',id:f.id,done:!!st.done});
+ return out}
 function holOcc(a,b){const out=[];if(D.settings.prefs.showHol===false)return out;const hid=holHidden();for(let y=+a.slice(0,4);y<=+b.slice(0,4);y++)for(const [id,name,f] of HOLS){if(hid.includes(id))continue;const d=f(y);if(d>=a&&d<=b)out.push({id,name,d})}return out.sort((x,y)=>x.d.localeCompare(y.d))}
 function holNext(t){const y=+t.slice(0,4);return HOLS.map(([id,name,f])=>{let d=f(y);if(d<t)d=f(y+1);return {id,name,d}}).sort((a,b)=>a.d.localeCompare(b.d))}
 const cdYears=(c,d)=>+d.slice(0,4)-+c.date.slice(0,4);
@@ -2319,6 +2326,7 @@ const A={
  ntManage(){openModal({type:'ntManage'})},
  ntColor({id,v}){const t=ntOf(id);if(t){t.color=v;commit()}},
  ntDel({id}){const t=ntOf(id);if(!t)return;const n=D.notes.filter(x=>(x.tags||[]).includes(id)).length;askDel('Delete the “'+short(t.name)+'” tag?',n?'The '+n+' note'+(n===1?'':'s')+' with this tag stay; they just lose the tag.':'No notes use it.',()=>{D.settings.noteTags=noteTags().filter(x=>x.id!==id);D.notes.forEach(x=>{if(x.tags){x.tags=x.tags.filter(y=>y!==id);if(!x.tags.length)delete x.tags}});if(S.qnF===id)S.qnF='';S.modal={type:'ntManage'};commit()},{back:S.modal})},
+ cfGoals(){const P=D.settings.prefs;if(P.showGoals===false)delete P.showGoals;else P.showGoals=false;commit()},
  cfHol(){const P=D.settings.prefs;if(P.showHol===false)delete P.showHol;else P.showHol=false;commit()},
  focNew(){openModal({type:'focEdit',id:null,title:'',main:false,notes:'',links:{},steps:[]})},
  goalNew(){openModal({type:'goalEdit',id:null,title:'',date:'',why:'',steps:[]})},
