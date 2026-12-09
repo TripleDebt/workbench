@@ -393,7 +393,10 @@ button.gtag{cursor:pointer}
 @media (max-width:900px){.gmap{grid-template-columns:minmax(0,1fr);gap:26px}.glines{display:none}}
 .gl{fill:none;stroke:#E8D8BC;stroke-width:2.2;opacity:.75;transition:opacity .2s,stroke-width .2s}.gl.ind{stroke-dasharray:6 6;opacity:.55}
 .ah{fill:#E8D8BC}
-.gmap.hl .gl.on{opacity:1;stroke-width:3.2}
+.fcard,.gcard{transition:box-shadow .25s,transform .25s}
+.gmap.hl .fcard.on,.gmap.hl .gcard.on{box-shadow:inset 0 1px 0 rgba(255,250,238,.6),0 0 0 2px rgba(255,214,130,.95),0 0 24px 6px rgba(255,200,110,.45);transform:translateY(-1px)}
+.gmap.hl .fcard.main.on{border-color:#2C584B}
+.gl.on{stroke:#FFE1A0;opacity:1;stroke-width:3;filter:drop-shadow(0 0 4px rgba(255,205,120,.9))}.ah.glow{fill:#FFE1A0}
 .glegend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px}.glegend .lg{margin-left:6px}
 .lg{display:inline-block;width:26px;height:0;border-top:2.5px solid currentColor;vertical-align:middle}.lg.ind{border-top-style:dashed}
 .daylist .lg{width:18px;color:#2C584B;flex:none}
@@ -1459,10 +1462,10 @@ function gLines(){const box=document.getElementById('gmap'),svg=document.getElem
  let out='';for(const o of L){const a=o.f.getBoundingClientRect(),b=gc[o.g].el.getBoundingClientRect();
   const x1=a.right-R.left,y1=a.top-R.top+a.height*(o.i+1)/(o.n+1),x2=b.left-R.left-6,y2=b.top-R.top+b.height*(o.j+1)/(o.m+1),dx=Math.max(30,(x2-x1)*.5);
   out+=`<path class="gl ${o.k==='i'?'ind':'dir'}" data-f="${o.fid}" data-g="${o.g}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1+dx).toFixed(1)} ${y1.toFixed(1)} ${(x2-dx).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#gah-${o.k==='i'?'i':'d'})"/>`}
- svg.innerHTML=`<defs><marker id="gah-d" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah dir"/></marker><marker id="gah-i" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah ind"/></marker></defs>`+out;
- const hl=(kind,id)=>{box.classList.add('hl');const fs=new Set(),gs=new Set();svg.querySelectorAll('.gl').forEach(p=>{const on=kind==='f'?p.dataset.f===id:p.dataset.g===id;p.classList.toggle('on',on);if(on){fs.add(p.dataset.f);gs.add(p.dataset.g)}});if(kind==='f')fs.add(id);else gs.add(id);
+ svg.innerHTML=`<defs><marker id="gah-d" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah dir"/></marker><marker id="gah-i" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah ind"/></marker><marker id="gah-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah glow"/></marker></defs>`+out;
+ const hl=(kind,id)=>{box.classList.add('hl');const fs=new Set(),gs=new Set();svg.querySelectorAll('.gl').forEach(p=>{const on=kind==='f'?p.dataset.f===id:p.dataset.g===id;p.classList.toggle('on',on);p.setAttribute('marker-end',on?'url(#gah-g)':`url(#gah-${p.classList.contains('ind')?'i':'d'})`);if(on){fs.add(p.dataset.f);gs.add(p.dataset.g)}});if(kind==='f')fs.add(id);else gs.add(id);
   box.querySelectorAll('.fcard').forEach(e=>e.classList.toggle('on',fs.has(e.dataset.id)));box.querySelectorAll('.gcard').forEach(e=>e.classList.toggle('on',gs.has(e.dataset.id)))};
- const un=()=>{box.classList.remove('hl')};
+ const un=()=>{box.classList.remove('hl');svg.querySelectorAll('.gl.on').forEach(p=>{p.classList.remove('on');p.setAttribute('marker-end',`url(#gah-${p.classList.contains('ind')?'i':'d'})`)})};
  box.querySelectorAll('.fcard').forEach(e=>{e.addEventListener('mouseenter',()=>hl('f',e.dataset.id));e.addEventListener('focus',()=>hl('f',e.dataset.id));e.addEventListener('mouseleave',un);e.addEventListener('blur',un)});
  box.querySelectorAll('.gcard').forEach(e=>{e.addEventListener('mouseenter',()=>hl('g',e.dataset.id));e.addEventListener('focus',()=>hl('g',e.dataset.id));e.addEventListener('mouseleave',un);e.addEventListener('blur',un)});
 }
