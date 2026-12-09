@@ -370,12 +370,42 @@ textarea{min-height:100px;resize:vertical;line-height:1.5}
 .tdlist .tdtext span:first-child{overflow-wrap:anywhere}
 @media (hover:hover){.tdlist .tdtext:hover{background:rgba(90,65,48,.08)}}
 .wolist li.done label span{text-decoration:line-through;opacity:.6}
-.ghead{padding:20px 22px 4px}.ghead h2{margin:0;font:600 24px/1.2 var(--serif)}.gwhy{margin:8px 0 0;font:italic 400 16px/1.45 var(--serif);color:var(--inkm)}.gprog{margin:8px 0 0;font-size:13px;color:var(--inkm)}
-.gpanel .thread li{grid-template-columns:112px 28px minmax(0,1fr) auto;padding-right:8px}.gpanel .thread .time{white-space:nowrap}
-@media (max-width:560px){.gpanel .thread li{grid-template-columns:96px 24px minmax(0,1fr) auto}.gpanel .thread .time{font-size:12.5px}}.gpanel .thread .time.late{color:#A0482A}
+.gmap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 130px;align-items:start;max-width:1040px}
+.glines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.gcol{position:relative;z-index:1}.gcolh{margin:0 0 12px;font:600 15px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#E8D8BC;opacity:.85}
+.fgroup{display:flex;flex-direction:column;gap:14px}.fsub{margin:22px 0 10px;font-size:13px;color:#E8D8BC;opacity:.75}
+.fcard,.gcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;padding:16px 18px;border-radius:12px;border:1px solid rgba(90,65,48,.25);background:var(--noise),linear-gradient(180deg,#E9DABF 0%,#E1D0B2 100%);color:var(--ink);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,250,238,.6),0 6px 14px rgba(25,14,6,.3);transition:opacity .2s,box-shadow .2s,transform .2s;font:inherit}
+.fcard.main{border:2px solid #2C584B;box-shadow:0 3px 10px rgba(0,0,0,.3);padding:18px 20px}
+.fcard.main .ftitle{font-size:21px}
+.ftitle,.gtitle{display:flex;align-items:center;gap:8px;font:600 18px/1.25 var(--serif)}
+.gtitle svg{flex:none;color:#7A5A3A}
+.fstar{display:inline-flex;color:#B8862A}
+.gdate,.fnext{font-size:13px;color:var(--inkm)}
+.gprog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--inkm);margin-top:2px}
+.gbar{display:inline-block;width:90px;height:6px;border-radius:3px;background:rgba(90,65,48,.18);overflow:hidden}.gbar span{display:block;height:100%;background:#2C584B;border-radius:3px}
+.ftags,.gby{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--inkm)}
+.gtag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font:500 12.5px var(--sans);line-height:1.3}
+.gtag.dir{background:#2C584B;color:#F3EBDC;border:1px solid #2C584B}
+.gtag.ind{background:transparent;color:#2C584B;border:1.5px dashed #2C584B}
+button.gtag{cursor:pointer}
+.gby.none{font-style:italic}
+@media (min-width:901px){.gmap .ftags,.gmap .gby{display:none}}
+@media (max-width:900px){.gmap{grid-template-columns:minmax(0,1fr);gap:26px}.glines{display:none}}
+.gl{fill:none;stroke:#E8D8BC;stroke-width:2.2;opacity:.75;transition:opacity .2s,stroke-width .2s}.gl.ind{stroke-dasharray:6 6;opacity:.55}
+.ah{fill:#E8D8BC}
+.gmap.hl .fcard:not(.on),.gmap.hl .gcard:not(.on){opacity:.4}.gmap.hl .gl:not(.on){opacity:.12}.gmap.hl .gl.on{opacity:1;stroke-width:3}
+.glegend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px}.glegend .lg{margin-left:6px}
+.lg{display:inline-block;width:26px;height:0;border-top:2.5px solid currentColor;vertical-align:middle}.lg.ind{border-top-style:dashed}
+.daylist .lg{width:18px;color:#2C584B;flex:none}
+.fnotes{margin:14px 0 4px;padding:12px 14px;border-radius:10px;background:rgba(90,65,48,.08);white-space:pre-wrap;font:400 16px/1.5 var(--serif)}
+.gwhy{margin:8px 0 0;font:italic 400 16px/1.45 var(--serif);color:var(--inkm)}
+.gthread{margin:8px -8px 0}.gthread li{grid-template-columns:104px 26px minmax(0,1fr) auto;padding-right:0;min-height:46px}
+.gthread .time{white-space:nowrap;font-size:13px}.gthread .time.late{color:#A0482A}.gthread li.timed .lbl{font-size:17px}
 .gstep .lbl{flex:1}.gstep.gdone .lbl{text-decoration:line-through;opacity:.55}.gstep.gdone .node{opacity:.55}
-.gchk{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;margin-right:6px;cursor:pointer}
+.gchk{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;cursor:pointer}
 .bedit input[type=date]{width:160px;flex:none}
+.mbedit li{padding:8px 0}
+.lchip.dir{background:#2C584B;color:#F3EBDC;border-color:#2C584B}.lchip.ind{border:1.5px dashed #2C584B;color:#2C584B;background:transparent}
 .wopanel h3{display:flex;align-items:center;gap:8px}
 .wodone,.wonote{margin:8px 0 2px;font-size:13px}
 .cdmark.womark{color:#3F6B4A}.cdmark.holmark{color:#A0582A}.holic{display:inline-flex;color:#A0582A}
@@ -669,6 +699,7 @@ function describeChange(A,B){
   add('A setting changed');break}
  if(out.length)return out[0];
  if(J(A.goals)!==J(B.goals)){const ga=idMap(A.goals),gb=idMap(B.goals);for(const id of new Set([...Object.keys(ga),...Object.keys(gb)])){const x=ga[id],y=gb[id];if(J(x)===J(y))continue;const nm=g=>'“'+short((g&&g.title)||'Untitled goal')+'”';if(!x)return 'Added a goal';if(!y)return 'Deleted '+nm(x);const sa=idMap(x.steps),sb=idMap(y.steps);for(const sid of new Set([...Object.keys(sa),...Object.keys(sb)])){const p=sa[sid],q=sb[sid];if(J(p)===J(q))continue;if(!p)return 'Added a step to '+nm(y);if(!q)return 'Removed a step from '+nm(y);if(!!p.done!==!!q.done)return (q.done?'Checked off “':'Unchecked “')+short(q.label||'a step')+'”';return 'Edited a step in '+nm(y)}return 'Edited '+nm(y)}}
+ if(J(A.focuses)!==J(B.focuses)){const fa=idMap(A.focuses),fb=idMap(B.focuses);for(const id of new Set([...Object.keys(fa),...Object.keys(fb)])){const x=fa[id],y=fb[id];if(J(x)===J(y))continue;const nm=f=>'“'+short((f&&f.title)||'Untitled focus')+'”';if(!x)return 'Added the focus '+nm(y);if(!y)return 'Deleted '+nm(x);const sa=idMap(x.steps),sb=idMap(y.steps);for(const sid of Object.keys(sb)){const p=sa[sid],q=sb[sid];if(p&&!!p.done!==!!q.done)return (q.done?'Checked off “':'Unchecked “')+short(q.label||'a step')+'”'}return 'Edited '+nm(y)}}
  if(J(A.workouts)!==J(B.workouts)){const wa=A.workouts||{},wb=B.workouts||{};for(const d of new Set([...Object.keys(wa),...Object.keys(wb)])){if(J(wa[d])===J(wb[d]))continue;if(J((wa[d]||{}).items)!==J((wb[d]||{}).items))add('Edited the workout for '+fmtD(d));else add('Checked off part of the workout');break}if(out.length)return out[0]}
  {const wa=(A.settings||{}).workout||{},wb=(B.settings||{}).workout||{};if(J(wa.days)!==J(wb.days))return 'Changed workout days';if(J(wa)!==J(wb))return 'Changed the default workout'}
  if(J((A.settings||{}).hideHol)!==J((B.settings||{}).hideHol))return 'Changed which holidays show';
@@ -902,11 +933,12 @@ function render(){
  renderModal();
  setupBars();
  setupDeck();
+ if(S.view==='goals')requestAnimationFrame(gLines);
 }
 function renderModal(){
  const el=document.getElementById('modal');document.body.classList.toggle('mopen',!!S.modal);
  if(!S.modal){el.innerHTML='';return}
- const M={project:mProject,newVideo:mNewVideo,log:mLog,card:mCard,sched:mSched,pub:mPub,ytFilter:mYtFilter,day:mDay,event:mEvent,worship:mWorship,calFilter:mCalFilter,countdown:mCountdown,list:mList,noteEdit:mNoteEdit,itemEdit:mItemEdit,holPick:mHolPick,woEdit:mWoEdit,woDay:mWoDay,qnew:mQnew,ntEdit:mNtEdit,ntManage:mNtManage,confirm:mConfirm,book:mBook,rdFinish:mRdFinish,marginsFin:mMarginsFin,planPreview:mPlanPreview,bookEdit:mBookEdit,serEdit:mSerEdit,ibEdit:mIbEdit,consEdit:mConsEdit,catColor:mCatColor,logEntry:mLogEntry,star:mStar,reopen:mReopen,cdDelR:mCdDelR,prView:mPrView,prEdit:mPrEdit,prCard:mPrCard,psManage:mPsManage,ctEdit:mCtEdit,epName:mEpName,toSeries:mToSeries,editProject:mEditProject,selah:mSelah};
+ const M={project:mProject,newVideo:mNewVideo,log:mLog,card:mCard,sched:mSched,pub:mPub,ytFilter:mYtFilter,day:mDay,event:mEvent,worship:mWorship,calFilter:mCalFilter,countdown:mCountdown,list:mList,noteEdit:mNoteEdit,itemEdit:mItemEdit,holPick:mHolPick,woEdit:mWoEdit,focus:mFocus,goal:mGoal,focEdit:mFocEdit,goalEdit:mGoalEdit,woDay:mWoDay,qnew:mQnew,ntEdit:mNtEdit,ntManage:mNtManage,confirm:mConfirm,book:mBook,rdFinish:mRdFinish,marginsFin:mMarginsFin,planPreview:mPlanPreview,bookEdit:mBookEdit,serEdit:mSerEdit,ibEdit:mIbEdit,consEdit:mConsEdit,catColor:mCatColor,logEntry:mLogEntry,star:mStar,reopen:mReopen,cdDelR:mCdDelR,prView:mPrView,prEdit:mPrEdit,prCard:mPrCard,psManage:mPsManage,ctEdit:mCtEdit,epName:mEpName,toSeries:mToSeries,editProject:mEditProject,selah:mSelah};
  const m=S.modal;
  const same=el._m===m;const ov0=el.querySelector('.overlay'),md0=el.querySelector('.modal');const st=same&&ov0?[ov0.scrollTop,md0?md0.scrollTop:0]:null;
  el.innerHTML=`<div class="overlay" data-act="closeModal"><div class="modal ${m.narrow?'narrow':''}" role="dialog" aria-modal="true" data-act="noop">${M[m.type](m)}</div></div>`;
@@ -1393,35 +1425,78 @@ function vSchedule(){
 }
 function woPanel(){const W=woDays();return `<div class="panel setcard wopanel" style="max-width:720px;margin-top:22px"><h3>${ic('dumbbell',18)} Workout days</h3><p class="hint">Pick the days you work out. Those days show a Workout on the Today page; tap it to see the exercises.</p><div class="chips" style="margin-top:12px">${DOW.map((d,i)=>`<button class="chip" data-act="woDayT" data-v="${i}" aria-pressed="${W.includes(i)}">${d}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${woDef().length?woDef().length+' exercise'+(woDef().length>1?'s':'')+' in your default workout.':'No default workout yet.'} <button class="linkbtn" data-act="woSettings">Change it in Settings</button></p></div>`}
 
-/* ---------- goals ---------- */
+/* ---------- goals & focuses ---------- */
 const goals=()=>D.goals||[];
+const focuses=()=>D.focuses||[];
 const gDate=d=>{const x=pd(d);return MON[x.getMonth()].slice(0,3)+' '+x.getDate()+', '+x.getFullYear()};
+const stCount=a=>({n:(a||[]).length,d:(a||[]).filter(x=>x.done).length});
+const linksTo=gid=>focuses().map(f=>({f,l:(f.links||[]).find(l=>l.g===gid)})).filter(x=>x.l).sort((a,b)=>(a.l.k==='i')-(b.l.k==='i')||(!!b.f.main-!!a.f.main));
+function goalProg(g){let n=0,d=0;const add=a=>{const c=stCount(a);n+=c.n;d+=c.d};add(g.steps);linksTo(g.id).forEach(x=>add(x.f.steps));return {n,d}}
+const progHTML=(p,word)=>p.n?`<span class="gprog"><span class="gbar" aria-hidden="true"><span style="width:${Math.round(100*p.d/p.n)}%"></span></span>${p.d} of ${p.n} step${p.n>1?'s':''}${word||''}</span>`:'';
+const nextStep=a=>(a||[]).find(x=>!x.done);
+function stepsView(a,owner,kind){const t=today();const nx=nextStep(a);return `<ul class="thread gthread">${(a||[]).map(b=>{const late=b.date&&!b.done&&b.date<t;return `<li class="${b.date?'timed':''} gstep${b.done?' gdone':''}${b===nx?' cur':''}"><span class="time${late?' late':''}">${b.date?gDate(b.date):''}</span><span class="node" aria-hidden="true"></span><span class="lbl">${esc(b.label||'Untitled step')}${late?'<span class="sr"> (past its date)</span>':''}</span><label class="gchk"><input type="checkbox" ${b.done?'checked':''} data-chg="gStepDone" data-k="${kind}" data-id="${owner}" data-b="${b.id}" aria-label="Done: ${esc(b.label||'step')}"></label></li>`}).join('')}</ul>`}
 function vGoals(){
- const G=goals();let cur=G.find(g=>g.id===S.goalId)||G[0];const E=S.goalEdit;
- const head=`<div class="head"><h1>Goals</h1><div class="tools">${G.length||E?`<button class="btn ${E?'primary':''}" data-act="goalEditT">${E?'Done':'Edit'}</button>`:''}</div></div>`;
- const tabs=G.length||E?`<div class="chips dark" style="margin-bottom:18px">${G.map(g=>`<button class="chip" data-act="goalPick" data-id="${g.id}" aria-pressed="${cur&&g.id===cur.id}">${esc(g.title||'Untitled goal')}</button>`).join('')}${E?`<button class="chip" data-act="goalAdd">${ic('plus',15)}New goal</button>`:''}</div>`:'';
- if(!cur)return head+tabs+`<div class="empty-dark">No goals yet. Add the main things you’re working toward, then the steps to get there.<div style="margin-top:14px"><button class="btn primary" data-act="goalAdd">${ic('plus')}<span>Add a goal</span></button></div></div>`;
- const st=cur.steps||[];
- const up=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>`,dn=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
- if(E){
-  return head+tabs+`<div class="panel setcard"><label class="f" for="g-name" style="margin-top:0">Goal</label><input id="g-name" type="text" value="${esc(cur.title||'')}" placeholder="What you’re working toward" data-chg="goalField" data-k="title" data-id="${cur.id}">
-  <label class="f" for="g-why">Why it matters <span class="opt">(optional)</span></label><textarea id="g-why" style="min-height:70px" data-chg="goalField" data-k="why" data-id="${cur.id}">${esc(cur.why||'')}</textarea></div>
-  <div class="panel"><ul class="bedit">${st.map((b,i)=>`<li>
-  <button class="chip" data-act="stepDated" data-id="${cur.id}" data-b="${b.id}" aria-pressed="${!!b.date}">${ic('cal',15)}${b.date?'Dated':'No date'}</button>
-  ${b.date?`<input type="date" value="${esc(b.date)}" aria-label="Date" data-chg="stepDate" data-id="${cur.id}" data-b="${b.id}">`:''}
-  <input type="text" value="${esc(b.label||'')}" placeholder="Step" aria-label="Step" data-chg="stepLabel" data-id="${cur.id}" data-b="${b.id}">
-  <span style="display:inline-flex">${i>0?`<button class="iconbtn" aria-label="Move up" data-act="stepMove" data-id="${cur.id}" data-b="${b.id}" data-v="-1">${up}</button>`:'<span style="width:44px"></span>'}${i<st.length-1?`<button class="iconbtn" aria-label="Move down" data-act="stepMove" data-id="${cur.id}" data-b="${b.id}" data-v="1">${dn}</button>`:'<span style="width:44px"></span>'}<button class="iconbtn" aria-label="Remove step" data-act="stepDel" data-id="${cur.id}" data-b="${b.id}">${ic('x')}</button></span></li>`).join('')||'<li class="hint" style="border:0">No steps yet.</li>'}</ul>
-  <div class="addrow"><button class="btn sm" data-act="stepAdd" data-id="${cur.id}">${ic('plus',15)}Add step</button></div></div>
-  <p class="hint-dark" style="margin-top:12px">Give a step a date only when it has one: a deadline, a target, or a day it happened. Undated steps keep their place in the order.</p>
-  <div class="tools" style="margin-top:16px"><button class="btn sm danger" data-act="goalDel" data-id="${cur.id}">Delete goal</button></div>`;
- }
- const t=today(),done=st.filter(b=>b.done).length;
- const nx=st.find(b=>!b.done);
- const rows=st.map(b=>{const late=b.date&&!b.done&&b.date<t;return `<li class="${b.date?'timed':''} gstep${b.done?' gdone':''}${b===nx?' cur':''}"><span class="time${late?' late':''}">${b.date?gDate(b.date):''}</span><span class="node" aria-hidden="true"></span><span class="lbl">${esc(b.label||'Untitled step')}${late?'<span class="sr"> (past its date)</span>':''}</span><label class="gchk"><input type="checkbox" ${b.done?'checked':''} data-chg="stepDone" data-id="${cur.id}" data-b="${b.id}" aria-label="Done: ${esc(b.label||'step')}"></label></li>`}).join('');
- return head+tabs+`<div class="panel gpanel" style="max-width:720px;overflow:hidden"><div class="ghead"><h2>${esc(cur.title||'Untitled goal')}</h2>${cur.why?`<p class="gwhy">${esc(cur.why)}</p>`:''}${st.length?`<p class="gprog">${done} of ${st.length} step${st.length>1?'s':''} done</p>`:''}</div><ul class="thread">${rows||'<li class="empty" style="display:block">No steps yet. Choose Edit to add the steps toward this goal.</li>'}</ul></div>`;
+ const F=focuses().slice().sort((a,b)=>!!b.main-!!a.main),G=goals();
+ const head=`<div class="head"><h1>Goals</h1><div class="tools"><button class="btn" data-act="focNew">${ic('plus')}<span>New focus</span></button><button class="btn primary" data-act="goalNew">${ic('plus')}<span>New goal</span></button></div></div>`;
+ if(!F.length&&!G.length)return head+`<div class="empty-dark"><p style="margin:0 0 8px"><b>Goals</b> are the outcomes you want. <b>Focuses</b> are what you work on to get there, each with its own steps.</p><p style="margin:0">One focus can serve several goals, directly or indirectly, and the page draws those connections.</p></div>`;
+ const gname=id=>{const g=G.find(x=>x.id===id);return g?g.title||'Untitled goal':''};
+ const fcard=f=>{const p=stCount(f.steps),nx=nextStep(f.steps);const L=(f.links||[]).filter(l=>G.some(g=>g.id===l.g));
+  return `<button class="fcard${f.main?' main':''}" data-act="focOpen" data-id="${f.id}" data-links="${L.map(l=>l.g).join(' ')}"><span class="ftitle">${f.main?`<span class="fstar" title="Main focus">${ic('star',15)}</span>`:''}${esc(f.title||'Untitled focus')}</span>${progHTML(p)}${nx?`<span class="fnext">Next: ${esc(nx.label||'Untitled step')}${nx.date?' · '+gDate(nx.date):''}</span>`:''}${L.length?`<span class="ftags">${L.map(l=>`<span class="gtag ${l.k==='i'?'ind':'dir'}">${esc(gname(l.g))}</span>`).join('')}</span>`:''}</button>`};
+ const gcard=g=>{const by=linksTo(g.id);return `<button class="gcard" data-act="goalOpen" data-id="${g.id}"><span class="gtitle">${ic('flag',15)}${esc(g.title||'Untitled goal')}</span>${g.date?`<span class="gdate">By ${gDate(g.date)}</span>`:''}${progHTML(goalProg(g))}${by.length?`<span class="gby">Moved by ${by.map(x=>`<span class="gtag ${x.l.k==='i'?'ind':'dir'}">${esc(x.f.title||'Untitled focus')}</span>`).join('')}</span>`:'<span class="gby none">Nothing linked yet</span>'}</button>`};
+ const mains=F.filter(f=>f.main),rest=F.filter(f=>!f.main);
+ return head+`<div class="gmap" id="gmap"><svg class="glines" id="glines" aria-hidden="true"></svg>
+  <div class="gcol"><h2 class="gcolh">Focuses</h2>${F.length?(mains.length?`<div class="fgroup">${mains.map(fcard).join('')}</div>`:'')+(rest.length?`${mains.length?'<div class="fsub">Also working on</div>':''}<div class="fgroup">${rest.map(fcard).join('')}</div>`:''):'<p class="hint-dark">No focuses yet. A focus is something you work on, like gaining an income.</p>'}</div>
+  <div class="gcol"><h2 class="gcolh">Goals</h2>${G.length?`<div class="fgroup">${G.map(gcard).join('')}</div>`:'<p class="hint-dark">No goals yet. A goal is an outcome, like moving out.</p>'}</div></div>
+  <p class="hint-dark glegend"><span class="lg dir"></span>Works toward it directly <span class="lg ind"></span>Helps indirectly</p>`;
 }
+/* lines between focuses and goals (desktop) */
+function gLines(){const box=document.getElementById('gmap'),svg=document.getElementById('glines');if(!box||!svg)return;
+ svg.innerHTML='';if(getComputedStyle(box).display!=='grid'||box.getBoundingClientRect().width<760)return;
+ const R=box.getBoundingClientRect();svg.setAttribute('width',R.width);svg.setAttribute('height',R.height);
+ const gc={};box.querySelectorAll('.gcard').forEach(el=>gc[el.dataset.id]={el,inc:[]});
+ const L=[];box.querySelectorAll('.fcard').forEach(el=>{const f=focuses().find(x=>x.id===el.dataset.id);const ls=((f&&f.links)||[]).filter(l=>gc[l.g]);ls.forEach((l,k)=>{const o={f:el,fid:el.dataset.id,g:l.g,k:l.k,i:k,n:ls.length};L.push(o);gc[l.g].inc.push(o)})});
+ Object.values(gc).forEach(g=>g.inc.sort((a,b)=>a.f.getBoundingClientRect().top-b.f.getBoundingClientRect().top).forEach((o,k)=>{o.j=k;o.m=g.inc.length}));
+ let out='';for(const o of L){const a=o.f.getBoundingClientRect(),b=gc[o.g].el.getBoundingClientRect();
+  const x1=a.right-R.left,y1=a.top-R.top+a.height*(o.i+1)/(o.n+1),x2=b.left-R.left-6,y2=b.top-R.top+b.height*(o.j+1)/(o.m+1),dx=Math.max(30,(x2-x1)*.5);
+  out+=`<path class="gl ${o.k==='i'?'ind':'dir'}" data-f="${o.fid}" data-g="${o.g}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1+dx).toFixed(1)} ${y1.toFixed(1)} ${(x2-dx).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#gah-${o.k==='i'?'i':'d'})"/>`}
+ svg.innerHTML=`<defs><marker id="gah-d" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah dir"/></marker><marker id="gah-i" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah ind"/></marker></defs>`+out;
+ const hl=(kind,id)=>{box.classList.add('hl');const fs=new Set(),gs=new Set();svg.querySelectorAll('.gl').forEach(p=>{const on=kind==='f'?p.dataset.f===id:p.dataset.g===id;p.classList.toggle('on',on);if(on){fs.add(p.dataset.f);gs.add(p.dataset.g)}});if(kind==='f')fs.add(id);else gs.add(id);
+  box.querySelectorAll('.fcard').forEach(e=>e.classList.toggle('on',fs.has(e.dataset.id)));box.querySelectorAll('.gcard').forEach(e=>e.classList.toggle('on',gs.has(e.dataset.id)))};
+ const un=()=>{box.classList.remove('hl')};
+ box.querySelectorAll('.fcard').forEach(e=>{e.addEventListener('mouseenter',()=>hl('f',e.dataset.id));e.addEventListener('focus',()=>hl('f',e.dataset.id));e.addEventListener('mouseleave',un);e.addEventListener('blur',un)});
+ box.querySelectorAll('.gcard').forEach(e=>{e.addEventListener('mouseenter',()=>hl('g',e.dataset.id));e.addEventListener('focus',()=>hl('g',e.dataset.id));e.addEventListener('mouseleave',un);e.addEventListener('blur',un)});
+}
+window.addEventListener('resize',()=>{if(S.view==='goals')gLines()});
+/* popups */
+function mFocus(m){const f=focuses().find(x=>x.id===m.id);if(!f)return '';const G=goals();const L=(f.links||[]).filter(l=>G.some(g=>g.id===l.g));
+ return `<h2>${f.main?`<span class="fstar">${ic('star',18)}</span> `:''}${esc(f.title||'Untitled focus')}</h2>${f.main?'<p class="sub">Main focus</p>':''}
+ ${L.length?`<div class="ftags" style="margin-top:10px">${L.map(l=>{const g=G.find(x=>x.id===l.g);return `<button class="gtag ${l.k==='i'?'ind':'dir'}" data-act="goalOpen" data-id="${g.id}">${esc(g.title||'Untitled goal')}<span class="sr"> (${l.k==='i'?'indirectly':'directly'})</span></button>`}).join('')}</div>`:''}
+ ${f.notes?`<div class="fnotes">${esc(f.notes)}</div>`:''}
+ ${(f.steps||[]).length?`${progHTML(stCount(f.steps))}${stepsView(f.steps,f.id,'f')}`:'<p class="hint">No steps yet. Tap Edit to add them.</p>'}
+ <div class="actions"><button class="btn left" data-act="focEdit" data-id="${f.id}">${ic('edit',15)}<span>Edit</span></button><button class="btn primary" data-act="closeModal">Done</button></div>`}
+function mGoal(m){const g=goals().find(x=>x.id===m.id);if(!g)return '';const by=linksTo(g.id);
+ return `<h2>${ic('flag',20)} ${esc(g.title||'Untitled goal')}</h2>${g.date?`<p class="sub">By ${gDate(g.date)}</p>`:''}${g.why?`<p class="gwhy">${esc(g.why)}</p>`:''}
+ ${progHTML(goalProg(g),' across everything below')}
+ <label class="f">Moved by</label>${by.length?`<ul class="daylist">${by.map(x=>`<li><button data-act="focOpen" data-id="${x.f.id}"><span class="lg ${x.l.k==='i'?'ind':'dir'}" aria-hidden="true"></span><span>${x.f.main?ic('star',14)+' ':''}${esc(x.f.title||'Untitled focus')}</span><span class="tm">${x.l.k==='i'?'Indirectly':'Directly'} · ${stCount(x.f.steps).d}/${stCount(x.f.steps).n}</span></button></li>`).join('')}</ul>`:'<p class="hint">Nothing yet. Link a focus to this goal from the focus’s Edit.</p>'}
+ ${(g.steps||[]).length?`<label class="f">Steps of its own</label>${stepsView(g.steps,g.id,'g')}`:''}
+ <div class="actions"><button class="btn left" data-act="goalEdit" data-id="${g.id}">${ic('edit',15)}<span>Edit</span></button><button class="btn primary" data-act="closeModal">Done</button></div>`}
+function stepsEdit(m){const a=m.steps;const up=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>`,dn=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+ return `<ul class="bedit mbedit">${a.map((b,i)=>`<li><button class="chip sm" data-act="mStepDated" data-b="${b.id}" aria-pressed="${!!b.date}">${ic('cal',14)}${b.date?'Dated':'No date'}</button>${b.date?`<input type="date" value="${esc(b.date)}" aria-label="Date" data-mstep="${b.id}" data-k="date">`:''}<input type="text" value="${esc(b.label||'')}" placeholder="Step" aria-label="Step" data-mstep="${b.id}" data-k="label"><span style="display:inline-flex">${i>0?`<button class="iconbtn" aria-label="Move up" data-act="mStepMove" data-b="${b.id}" data-v="-1">${up}</button>`:'<span style="width:44px"></span>'}${i<a.length-1?`<button class="iconbtn" aria-label="Move down" data-act="mStepMove" data-b="${b.id}" data-v="1">${dn}</button>`:'<span style="width:44px"></span>'}<button class="iconbtn" aria-label="Remove step" data-act="mStepDel" data-b="${b.id}">${ic('x')}</button></span></li>`).join('')}</ul><button class="btn sm" data-act="mStepAdd" style="margin-top:8px">${ic('plus',15)}Add step</button>`}
+function mFocEdit(m){const G=goals();
+ return `<h2>${m.id?'Edit focus':'New focus'}</h2><label class="f" for="fe-t">Focus</label><input id="fe-t" type="text" data-bind="title" value="${esc(m.title)}" placeholder="Something you work on, like gaining an income" autofocus>
+ <div style="margin-top:12px"><button class="chip" data-act="mMainT" aria-pressed="${!!m.main}">${ic('star',15)}Main focus</button></div>
+ <label class="f">Goals it serves</label>${G.length?`<p class="hint" style="margin-top:0">Tap to cycle: not linked → directly → indirectly.</p><div class="chips">${G.map(g=>{const k=m.links[g.id]||'';return `<button class="chip lchip ${k==='d'?'dir':k==='i'?'ind':''}" data-act="mLinkT" data-v="${g.id}" aria-pressed="${!!k}">${esc(g.title||'Untitled goal')}${k?` · ${k==='d'?'Directly':'Indirectly'}`:''}</button>`}).join('')}</div>`:'<p class="hint" style="margin-top:0">No goals yet. Add goals, then link this focus to them.</p>'}
+ <label class="f" for="fe-n">Notes <span class="opt">(optional)</span></label><textarea id="fe-n" data-bind="notes" style="min-height:90px">${esc(m.notes)}</textarea>
+ <label class="f">Steps</label>${stepsEdit(m)}
+ <div class="actions">${m.id?`<button class="btn left danger" data-act="focDel" data-id="${m.id}">Delete</button>`:''}<button class="btn" data-act="${m.id?'focOpen':'closeModal'}" data-id="${m.id||''}">Cancel</button><button class="btn primary" data-act="focSave">Save</button></div>`}
+function mGoalEdit(m){
+ return `<h2>${m.id?'Edit goal':'New goal'}</h2><label class="f" for="ge-t">Goal</label><input id="ge-t" type="text" data-bind="title" value="${esc(m.title)}" placeholder="An outcome, like moving out" autofocus>
+ <label class="f">Target date <span class="opt">(optional)</span></label><div class="chips" style="align-items:center"><button class="chip" data-act="mGoalDated" aria-pressed="${!!m.date}">${ic('cal',15)}${m.date?'Dated':'No date'}</button>${m.date?`<input type="date" data-bind="date" value="${esc(m.date)}" aria-label="Target date" style="max-width:180px">`:''}</div>
+ <label class="f" for="ge-w">Why it matters <span class="opt">(optional)</span></label><textarea id="ge-w" data-bind="why" style="min-height:70px">${esc(m.why)}</textarea>
+ <label class="f">Steps of its own <span class="opt">(optional)</span></label><p class="hint" style="margin-top:0">Most steps belong to focuses. Add one here only when no focus covers it.</p>${stepsEdit(m)}
+ <div class="actions">${m.id?`<button class="btn left danger" data-act="goalDel" data-id="${m.id}">Delete</button>`:''}<button class="btn" data-act="${m.id?'goalOpen':'closeModal'}" data-id="${m.id||''}">Cancel</button><button class="btn primary" data-act="goalSave">Save</button></div>`}
 
-/* ---------- countdowns ---------- */
+/* ---------- countdowns ---------- *//* ---------- countdowns ---------- */
 const cdKind=c=>c.kind==='anniv'||c.kind==='bday'?c.kind:'once';
 const leap=y=>y%4===0&&(y%100!==0||y%400===0);
 const mdIn=(y,md)=>md==='02-29'&&!leap(y)?y+'-02-28':y+'-'+md;
@@ -2237,14 +2312,30 @@ const A={
  ntColor({id,v}){const t=ntOf(id);if(t){t.color=v;commit()}},
  ntDel({id}){const t=ntOf(id);if(!t)return;const n=D.notes.filter(x=>(x.tags||[]).includes(id)).length;askDel('Delete the “'+short(t.name)+'” tag?',n?'The '+n+' note'+(n===1?'':'s')+' with this tag stay; they just lose the tag.':'No notes use it.',()=>{D.settings.noteTags=noteTags().filter(x=>x.id!==id);D.notes.forEach(x=>{if(x.tags){x.tags=x.tags.filter(y=>y!==id);if(!x.tags.length)delete x.tags}});if(S.qnF===id)S.qnF='';S.modal={type:'ntManage'};commit()},{back:S.modal})},
  cfHol(){const P=D.settings.prefs;if(P.showHol===false)delete P.showHol;else P.showHol=false;commit()},
- goalEditT(){S.goalEdit=!S.goalEdit;render()},
- goalPick({id}){S.goalId=id;render()},
- goalAdd(){D.goals=D.goals||[];const g={id:uid(),title:'',steps:[]};D.goals.push(g);S.goalId=g.id;S.goalEdit=true;commit();requestAnimationFrame(()=>{const x=document.getElementById('g-name');if(x)x.focus()})},
- goalDel({id}){const g=goals().find(x=>x.id===id);if(!g)return;askDel('Delete “'+short(g.title||'Untitled goal')+'”?','The goal and all its steps come off your Goals page.',()=>{D.goals=D.goals.filter(x=>x.id!==id);if(!D.goals.length)delete D.goals;S.goalId=null;commit()},{yes:'Delete'})},
- stepAdd({id}){const g=goals().find(x=>x.id===id);g.steps=g.steps||[];g.steps.push({id:uid(),label:'',date:''});commit();requestAnimationFrame(()=>{const L=document.querySelectorAll('.bedit input[type=text]');if(L.length)L[L.length-1].focus()})},
- stepDated({id,b}){const s=goals().find(x=>x.id===id).steps.find(x=>x.id===b);s.date=s.date?'':today();commit()},
- stepMove({id,b,v}){const a=goals().find(x=>x.id===id).steps;const i=a.findIndex(x=>x.id===b),j=i+Number(v);if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];commit()},
- stepDel({id,b}){const g=goals().find(x=>x.id===id);const s=g&&g.steps.find(x=>x.id===b);if(!s)return;askDel(s.label?'Remove “'+short(s.label)+'”?':'Remove this step?','It comes off “'+short(g.title||'this goal')+'”.',()=>{g.steps=g.steps.filter(x=>x.id!==b);commit()},{small:true,yes:'Remove'})},
+ focNew(){openModal({type:'focEdit',id:null,title:'',main:false,notes:'',links:{},steps:[]})},
+ goalNew(){openModal({type:'goalEdit',id:null,title:'',date:'',why:'',steps:[]})},
+ focOpen({id}){openModal({type:'focus',narrow:true,id})},
+ goalOpen({id}){openModal({type:'goal',narrow:true,id})},
+ focEdit({id}){const f=focuses().find(x=>x.id===id);if(!f)return;openModal({type:'focEdit',id,title:f.title||'',main:!!f.main,notes:f.notes||'',links:Object.fromEntries((f.links||[]).map(l=>[l.g,l.k])),steps:JSON.parse(JSON.stringify(f.steps||[]))})},
+ goalEdit({id}){const g=goals().find(x=>x.id===id);if(!g)return;openModal({type:'goalEdit',id,title:g.title||'',date:g.date||'',why:g.why||'',steps:JSON.parse(JSON.stringify(g.steps||[]))})},
+ mMainT(){S.modal.main=!S.modal.main;renderModal()},
+ mLinkT({v}){const L=S.modal.links;L[v]=!L[v]?'d':L[v]==='d'?'i':'';if(!L[v])delete L[v];renderModal()},
+ mGoalDated(){S.modal.date=S.modal.date?'':today();renderModal()},
+ mStepAdd(){S.modal.steps.push({id:uid(),label:'',date:''});renderModal();const L=document.querySelectorAll('.mbedit input[type=text]');if(L.length)L[L.length-1].focus()},
+ mStepDated({b}){const st=S.modal.steps.find(x=>x.id===b);st.date=st.date?'':today();renderModal()},
+ mStepMove({b,v}){const a=S.modal.steps;const i=a.findIndex(x=>x.id===b),j=i+Number(v);if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];renderModal()},
+ mStepDel({b}){S.modal.steps=S.modal.steps.filter(x=>x.id!==b);renderModal()},
+ focSave(){const m=S.modal;const steps=m.steps.map(x=>{const o={id:x.id,label:(x.label||'').trim()};if(x.date)o.date=x.date;if(x.done)o.done=true;return o}).filter(x=>x.label||x.date);
+  D.focuses=D.focuses||[];let f=m.id&&D.focuses.find(x=>x.id===m.id);if(!f){f={id:uid()};D.focuses.push(f)}
+  f.title=m.title.trim()||'Untitled focus';if(m.main)f.main=true;else delete f.main;if(m.notes.trim())f.notes=m.notes.trim();else delete f.notes;
+  const links=Object.entries(m.links).map(([g,k])=>({g,k}));if(links.length)f.links=links;else delete f.links;f.steps=steps;
+  openModal({type:'focus',narrow:true,id:f.id});commit()},
+ goalSave(){const m=S.modal;const steps=m.steps.map(x=>{const o={id:x.id,label:(x.label||'').trim()};if(x.date)o.date=x.date;if(x.done)o.done=true;return o}).filter(x=>x.label||x.date);
+  D.goals=D.goals||[];let g=m.id&&D.goals.find(x=>x.id===m.id);if(!g){g={id:uid()};D.goals.push(g)}
+  g.title=m.title.trim()||'Untitled goal';if(m.date)g.date=m.date;else delete g.date;if(m.why.trim())g.why=m.why.trim();else delete g.why;if(steps.length)g.steps=steps;else delete g.steps;
+  openModal({type:'goal',narrow:true,id:g.id});commit()},
+ focDel({id}){const f=focuses().find(x=>x.id===id);if(!f)return;askDel('Delete “'+short(f.title||'Untitled focus')+'”?','The focus, its notes and its steps come off your Goals page.',()=>{D.focuses=D.focuses.filter(x=>x.id!==id);if(!D.focuses.length)delete D.focuses;S.modal=null;commit()},{yes:'Delete'})},
+ goalDel({id}){const g=goals().find(x=>x.id===id);if(!g)return;askDel('Delete “'+short(g.title||'Untitled goal')+'”?','The goal comes off your Goals page, and focuses stop linking to it. The focuses themselves stay.',()=>{D.goals=D.goals.filter(x=>x.id!==id);if(!D.goals.length)delete D.goals;focuses().forEach(f=>{if(f.links){f.links=f.links.filter(l=>l.g!==id);if(!f.links.length)delete f.links}});S.modal=null;commit()},{yes:'Delete'})},
  holPick(){openModal({type:'holPick',narrow:true})},
  holT({v}){const a=D.settings.hideHol=(D.settings.hideHol||[]).slice();const i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);if(!a.length)delete D.settings.hideHol;commit()},
  woSettings(e,t,ev){if(ev)ev.preventDefault();S.view='settings';S.setSec='calendar';render();requestAnimationFrame(()=>{const x=document.getElementById('wo-def');if(x){x.scrollIntoView({block:'center'});x.focus()}})},
@@ -2393,17 +2484,14 @@ const CHG={
  tagName(t){const v=t.value.trim();if(v){tagOf(t.dataset.id).name=v;commit()}},
  worship(t){D.settings.worship[t.dataset.k]=t.value;commit()},
  woCheck(t){const d=t.dataset.v;D.workouts=D.workouts||{};const w=D.workouts[d]=D.workouts[d]||{};const i=+t.dataset.i;const a=new Set(w.done||[]);if(t.checked)a.add(i);else a.delete(i);if(a.size)w.done=[...a].sort((x,y)=>x-y);else delete w.done;woClean(d);commit()},
- goalField(t){const g=goals().find(x=>x.id===t.dataset.id);if(!g)return;const v=t.value.trim();if(t.dataset.k==='why'&&!v)delete g.why;else g[t.dataset.k]=v;commit()},
- stepLabel(t){const s=goals().find(x=>x.id===t.dataset.id).steps.find(x=>x.id===t.dataset.b);s.label=t.value.trim();commit()},
- stepDate(t){const s=goals().find(x=>x.id===t.dataset.id).steps.find(x=>x.id===t.dataset.b);s.date=t.value||'';commit()},
- stepDone(t){const s=goals().find(x=>x.id===t.dataset.id).steps.find(x=>x.id===t.dataset.b);if(t.checked)s.done=true;else delete s.done;commit()},
+ gStepDone(t){const o=(t.dataset.k==='f'?focuses():goals()).find(x=>x.id===t.dataset.id);const st=o&&(o.steps||[]).find(x=>x.id===t.dataset.b);if(!st)return;if(t.checked)st.done=true;else delete st.done;commit()},
  bkDays(t){const n=Math.round(+t.value);if(!(n>=1)){t.value=bkDays();return}D.settings.prefs.bkDays=Math.min(365,n);commit()},
  woDefault(t){D.settings.workout={...(D.settings.workout||{}),items:woLines(t.value)};commit()},
  importFile(t){const f=t.files&&t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!data||!data.settings||!Array.isArray(data.projects))throw 0;openModal({type:'confirm',narrow:true,title:'Restore this backup?',text:'Everything currently in the app will be replaced by the backup from '+(data.updatedAt?fmtD(ds(new Date(data.updatedAt))):'the file')+'.',yes:'Restore',run:'importDo',data})}catch(e){toast('That file isn’t a Workbench backup')}};r.readAsText(f);t.value=''}
 };
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const fn=A[t.dataset.act];if(!fn)return;if(t.classList.contains('overlay')&&t!==e.target)return;fn({...t.dataset},t,e)});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.bind&&S.modal){S.modal[t.dataset.bind]=t.value}if(t.dataset&&t.dataset.input==='mlq'){S.mlr.q=t.value;render();const el=document.getElementById('mlq');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}return}if(t.dataset&&t.dataset.input==='vol'){D.settings.prefs.volume=+t.value;const l=document.getElementById('volv');if(l)l.textContent=t.value+'%'}if(t.dataset&&t.dataset.input==='qnDraft'){S.qnDraft=t.value;return}if(t.dataset&&t.dataset.input==='search'){S.q=t.value;const r=document.getElementById('results');if(r)r.innerHTML=searchResults()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.mstep&&S.modal&&S.modal.steps){const st=S.modal.steps.find(x=>x.id===t.dataset.mstep);if(st)st[t.dataset.k]=t.dataset.k==='label'?t.value:t.value||'';}if(t.dataset&&t.dataset.bind&&S.modal){S.modal[t.dataset.bind]=t.value}if(t.dataset&&t.dataset.input==='mlq'){S.mlr.q=t.value;render();const el=document.getElementById('mlq');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}return}if(t.dataset&&t.dataset.input==='vol'){D.settings.prefs.volume=+t.value;const l=document.getElementById('volv');if(l)l.textContent=t.value+'%'}if(t.dataset&&t.dataset.input==='qnDraft'){S.qnDraft=t.value;return}if(t.dataset&&t.dataset.input==='search'){S.q=t.value;const r=document.getElementById('results');if(r)r.innerHTML=searchResults()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.bind&&S.modal){S.modal[t.dataset.bind]=t.value}if(t.dataset&&t.dataset.chg&&CHG[t.dataset.chg])CHG[t.dataset.chg](t)});
 document.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('[data-drag]');if(!r)return;S.dragId=r.dataset.drag;r.classList.add('dragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',S.dragId)}catch(x){}});
 document.addEventListener('dragover',e=>{const r=e.target.closest&&e.target.closest('[data-drag]');if(!r||!S.dragId)return;e.preventDefault();document.querySelectorAll('.drop-a,.drop-b').forEach(x=>x.classList.remove('drop-a','drop-b'));const bx=r.getBoundingClientRect();r.classList.add(e.clientY<bx.top+bx.height/2?'drop-b':'drop-a')});
