@@ -1546,6 +1546,9 @@ const HOLS=[
  ['xmaseve','Christmas Eve',y=>y+'-12-24'],
  ['xmas','Christmas Day',y=>y+'-12-25'],
  ['nye',"New Year’s Eve",y=>y+'-12-31']];
+const CDSEC_DEF={hol:false};
+function cdSecMap(){if(!S.cdsec){try{S.cdsec=JSON.parse(localStorage.getItem('wb-cdsec')||'{}')||{}}catch(e){S.cdsec={}}}return S.cdsec}
+function cdOpen(k){const m=cdSecMap();if(k in m)return !!m[k];return k in CDSEC_DEF?CDSEC_DEF[k]:true}
 const holHidden=()=>D.settings.hideHol||[];
 function goalOcc(a,b){const out=[];if(D.settings.prefs.showGoals===false)return out;
  for(const g of D.goals||[]){if(g.date&&g.date>=a&&g.date<=b)out.push({d:g.date,kind:'goal',title:g.title||'Untitled goal',k:'g',id:g.id});for(const st of g.steps||[])if(st.date&&st.date>=a&&st.date<=b)out.push({d:st.date,kind:'step',title:st.label||'Untitled step',of:g.title||'Untitled goal',k:'g',id:g.id,done:!!st.done})}
@@ -1570,14 +1573,16 @@ function vCountdowns(){
   const ended=cdEnded(c,t);const since=ended?'Ended after '+d.slice(0,4):k==='anniv'?'Since '+fmtDY(c.date)+' · '+(n===0?y:Math.max(0,y-1))+' year'+((n===0?y:y-1)===1?'':'s')+' so far':k==='bday'?'Born '+fmtDY(c.date):'';
   return `<button class="cd ${n<0?'past':''}" data-act="cdEdit" data-id="${c.id}"><span class="title">${esc(c.title)}</span>${lab?`<span class="cdk">${esc(lab)}${n===0&&k==='bday'?' today':''}</span>`:''}${ended?'<span class="cde">Ended</span>':''}<span class="n">${big}</span><span class="u">${unit?unit+', ':''}${fmtD(d)}${d.slice(0,4)!==t.slice(0,4)?', '+d.slice(0,4):''}${timed?' at '+fmtT(c.time):''}</span>${since?`<span class="u cds">${esc(since)}</span>`:''}</button>`};
  const SECS=[['once','Events'],['bday','Birthdays'],['anniv','Anniversaries']];
- const secHTML=SECS.map(([k,l])=>{const xs=up.filter(x=>x.k===k);return xs.length?`<h2 class="cdsec">${l}</h2><div class="cdgrid">${xs.map(card).join('')}</div>`:''}).join('');
- const HN=holNext(t),hid=holHidden(),HS=HN.filter(h=>!hid.includes(h.id));const hOpen=!!S.open.hol;const nx=HS[0];
+ const sumOf=xs=>{const x=xs[0];if(!x)return '';const n=daysBetween(t,x.d);return esc(x.c.title)+(n===0?' is today':' in '+n+' day'+(n===1?'':'s'))};
+ const secHead=(k,l,sub,extra)=>{const o=cdOpen(k);return `<div class="cdholh"><button class="toggle-h" data-act="cdSecT" data-v="${k}" aria-expanded="${o}"><h2>${l}</h2><span class="count">${sub?sub+' · ':''}${o?'Hide':'Show'}</span></button>${o&&extra?extra:''}</div>`};
+ const secHTML=SECS.map(([k,l])=>{const xs=up.filter(x=>x.k===k);return xs.length?secHead(k,l,(xs.length>1?xs.length+' · next: ':'')+sumOf(xs))+(cdOpen(k)?`<div class="cdgrid">${xs.map(card).join('')}</div>`:''):''}).join('');
+ const HN=holNext(t),hid=holHidden(),HS=HN.filter(h=>!hid.includes(h.id));const hOpen=cdOpen('hol');const nx=HS[0];
  const hcard=h=>{const n=daysBetween(t,h.d);return `<div class="cd hol"><span class="title">${esc(h.name)}</span><span class="n">${n===0?'Today':n}</span><span class="u">${n===0?'':n===1?'day to go, ':'days to go, '}${fmtD(h.d)}${h.d.slice(0,4)!==t.slice(0,4)?', '+h.d.slice(0,4):''}</span></div>`};
- const holHTML=`<div class="cdholh"><button class="toggle-h" data-act="toggleSec" data-v="hol" aria-expanded="${hOpen}"><h2>Holidays</h2><span class="count">${nx?esc(nx.name)+(daysBetween(t,nx.d)===0?' is today':' in '+daysBetween(t,nx.d)+' day'+(daysBetween(t,nx.d)===1?'':'s')):'All hidden'} · ${hOpen?'Hide':'Show'}</span></button>${hOpen?`<button class="btn sm" data-act="holPick">Choose holidays</button>`:''}</div>${hOpen?(HS.length?`<div class="cdgrid">${HS.map(hcard).join('')}</div>`:'<div class="empty-dark">Every holiday is hidden. Choose holidays to bring some back.</div>'):''}`;
+ const holHTML=`${secHead('hol','Holidays',nx?esc(nx.name)+(daysBetween(t,nx.d)===0?' is today':' in '+daysBetween(t,nx.d)+' day'+(daysBetween(t,nx.d)===1?'':'s')):'All hidden','<button class="btn sm" data-act="holPick">Choose holidays</button>')}${hOpen?(HS.length?`<div class="cdgrid">${HS.map(hcard).join('')}</div>`:'<div class="empty-dark">Every holiday is hidden. Choose holidays to bring some back.</div>'):''}`;
  return `<div class="head"><h1>Countdowns</h1><div class="tools"><button class="btn primary" data-act="cdNew">${ic('plus')}<span>New countdown</span></button></div></div>
  ${up.length?secHTML:'<div class="empty-dark">No countdowns yet. Add a trip, a wedding, a birthday, or an anniversary.</div>'}
  ${holHTML}
- ${past.length?`<h2 class="cdsec">Passed</h2><div class="cdgrid">${past.map(card).join('')}</div>`:''}`;
+ ${past.length?secHead('past','Passed',past.length+' countdown'+(past.length>1?'s':''))+(cdOpen('past')?`<div class="cdgrid">${past.map(card).join('')}</div>`:''):''}`;
 }
 function mHolPick(m){const hid=holHidden();const t=today();return `<h2>Choose holidays</h2><p class="sub">Tap to show or hide. Dates are worked out for each year.</p><div class="chips" style="margin-top:12px">${holNext(t).map(h=>`<button class="chip" data-act="holT" data-v="${h.id}" aria-pressed="${!hid.includes(h.id)}">${esc(h.name)}</button>`).join('')}</div><div class="actions"><button class="btn primary" data-act="closeModal">Done</button></div>`}
 function mWoDay(m){const d=m.date,L=woItems(d),w=woDay(d)||{},dn=new Set(w.done||[]),custom=Array.isArray(w.items);
@@ -2326,6 +2331,7 @@ const A={
  ntManage(){openModal({type:'ntManage'})},
  ntColor({id,v}){const t=ntOf(id);if(t){t.color=v;commit()}},
  ntDel({id}){const t=ntOf(id);if(!t)return;const n=D.notes.filter(x=>(x.tags||[]).includes(id)).length;askDel('Delete the “'+short(t.name)+'” tag?',n?'The '+n+' note'+(n===1?'':'s')+' with this tag stay; they just lose the tag.':'No notes use it.',()=>{D.settings.noteTags=noteTags().filter(x=>x.id!==id);D.notes.forEach(x=>{if(x.tags){x.tags=x.tags.filter(y=>y!==id);if(!x.tags.length)delete x.tags}});if(S.qnF===id)S.qnF='';S.modal={type:'ntManage'};commit()},{back:S.modal})},
+ cdSecT({v}){const m=cdSecMap();m[v]=!cdOpen(v);try{localStorage.setItem('wb-cdsec',JSON.stringify(m))}catch(e){}render()},
  cfGoals(){const P=D.settings.prefs;if(P.showGoals===false)delete P.showGoals;else P.showGoals=false;commit()},
  cfHol(){const P=D.settings.prefs;if(P.showHol===false)delete P.showHol;else P.showHol=false;commit()},
  focNew(){openModal({type:'focEdit',id:null,title:'',main:false,notes:'',links:{},steps:[]})},
