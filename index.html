@@ -397,6 +397,9 @@ button.gtag{cursor:pointer}
 .gmap.hl .fcard.on,.gmap.hl .gcard.on{box-shadow:inset 0 1px 0 rgba(255,250,238,.6),0 0 0 2px rgba(255,214,130,.95),0 0 24px 6px rgba(255,200,110,.45);transform:translateY(-1px)}
 .gmap.hl .fcard.main.on{border-color:#2C584B}
 .gl.on{stroke:#FFE1A0;opacity:1;stroke-width:3;filter:drop-shadow(0 0 4px rgba(255,205,120,.9))}.ah.glow{fill:#FFE1A0}
+.gpulse{fill:none;stroke:#FFF6DC;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:8 92;stroke-dashoffset:100;animation:gflow 2.2s linear infinite;filter:drop-shadow(0 0 5px rgba(255,230,170,1))}
+@keyframes gflow{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.gpulse{display:none}}
 .glegend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px}.glegend .lg{margin-left:6px}
 .lg{display:inline-block;width:26px;height:0;border-top:2.5px solid currentColor;vertical-align:middle}.lg.ind{border-top-style:dashed}
 .daylist .lg{width:18px;color:#2C584B;flex:none}
@@ -1463,13 +1466,15 @@ function gLines(){const box=document.getElementById('gmap'),svg=document.getElem
   const x1=a.right-R.left,y1=a.top-R.top+a.height*(o.i+1)/(o.n+1),x2=b.left-R.left-6,y2=b.top-R.top+b.height*(o.j+1)/(o.m+1),dx=Math.max(30,(x2-x1)*.5);
   out+=`<path class="gl ${o.k==='i'?'ind':'dir'}" data-f="${o.fid}" data-g="${o.g}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1+dx).toFixed(1)} ${y1.toFixed(1)} ${(x2-dx).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#gah-${o.k==='i'?'i':'d'})"/>`}
  svg.innerHTML=`<defs><marker id="gah-d" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah dir"/></marker><marker id="gah-i" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah ind"/></marker><marker id="gah-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah glow"/></marker></defs>`+out;
- const hl=(kind,id)=>{box.classList.add('hl');const fs=new Set(),gs=new Set();svg.querySelectorAll('.gl').forEach(p=>{const on=kind==='f'?p.dataset.f===id:p.dataset.g===id;p.classList.toggle('on',on);p.setAttribute('marker-end',on?'url(#gah-g)':`url(#gah-${p.classList.contains('ind')?'i':'d'})`);if(on){fs.add(p.dataset.f);gs.add(p.dataset.g)}});if(kind==='f')fs.add(id);else gs.add(id);
+ const hl=(kind,id)=>{box.classList.add('hl');svg.querySelectorAll('.gpulse').forEach(x=>x.remove());const fs=new Set(),gs=new Set();svg.querySelectorAll('.gl').forEach(p=>{const on=kind==='f'?p.dataset.f===id:p.dataset.g===id;p.classList.toggle('on',on);p.setAttribute('marker-end',on?'url(#gah-g)':`url(#gah-${p.classList.contains('ind')?'i':'d'})`);if(on){fs.add(p.dataset.f);gs.add(p.dataset.g);const q=document.createElementNS('http://www.w3.org/2000/svg','path');q.setAttribute('d',p.getAttribute('d'));q.setAttribute('class','gpulse');q.setAttribute('pathLength','100');svg.appendChild(q)}});if(kind==='f')fs.add(id);else gs.add(id);
   box.querySelectorAll('.fcard').forEach(e=>e.classList.toggle('on',fs.has(e.dataset.id)));box.querySelectorAll('.gcard').forEach(e=>e.classList.toggle('on',gs.has(e.dataset.id)))};
- const un=()=>{box.classList.remove('hl');svg.querySelectorAll('.gl.on').forEach(p=>{p.classList.remove('on');p.setAttribute('marker-end',`url(#gah-${p.classList.contains('ind')?'i':'d'})`)})};
+ const un=()=>{const P=S.gPin;if(P&&box.querySelector(`.${P.k}card[data-id="${P.id}"]`))return hl(P.k,P.id);box.classList.remove('hl');svg.querySelectorAll('.gpulse').forEach(x=>x.remove());svg.querySelectorAll('.gl.on').forEach(p=>{p.classList.remove('on');p.setAttribute('marker-end',`url(#gah-${p.classList.contains('ind')?'i':'d'})`)})};
+ un();
  box.querySelectorAll('.fcard').forEach(e=>{e.addEventListener('mouseenter',()=>hl('f',e.dataset.id));e.addEventListener('focus',()=>hl('f',e.dataset.id));e.addEventListener('mouseleave',un);e.addEventListener('blur',un)});
  box.querySelectorAll('.gcard').forEach(e=>{e.addEventListener('mouseenter',()=>hl('g',e.dataset.id));e.addEventListener('focus',()=>hl('g',e.dataset.id));e.addEventListener('mouseleave',un);e.addEventListener('blur',un)});
 }
 window.addEventListener('resize',()=>{if(S.view==='goals')gLines()});
+document.addEventListener('click',e=>{if(S.view==='goals'&&S.gPin&&!S.modal&&e.target.closest&&e.target.closest('main')&&!e.target.closest('.fcard,.gcard')){S.gPin=null;gLines()}});
 /* popups */
 function mFocus(m){const f=focuses().find(x=>x.id===m.id);if(!f)return '';const G=goals();const L=(f.links||[]).filter(l=>G.some(g=>g.id===l.g));
  return `<h2>${f.main?`<span class="fstar">${ic('star',18)}</span> `:''}${esc(f.title||'Untitled focus')}</h2>${f.main?'<p class="sub">Main focus</p>':''}
@@ -2317,8 +2322,8 @@ const A={
  cfHol(){const P=D.settings.prefs;if(P.showHol===false)delete P.showHol;else P.showHol=false;commit()},
  focNew(){openModal({type:'focEdit',id:null,title:'',main:false,notes:'',links:{},steps:[]})},
  goalNew(){openModal({type:'goalEdit',id:null,title:'',date:'',why:'',steps:[]})},
- focOpen({id}){openModal({type:'focus',narrow:true,id})},
- goalOpen({id}){openModal({type:'goal',narrow:true,id})},
+ focOpen({id}){if(S.view==='goals')S.gPin={k:'f',id};openModal({type:'focus',narrow:true,id})},
+ goalOpen({id}){if(S.view==='goals')S.gPin={k:'g',id};openModal({type:'goal',narrow:true,id})},
  focEdit({id}){const f=focuses().find(x=>x.id===id);if(!f)return;openModal({type:'focEdit',id,title:f.title||'',main:!!f.main,notes:f.notes||'',links:Object.fromEntries((f.links||[]).map(l=>[l.g,l.k])),steps:JSON.parse(JSON.stringify(f.steps||[]))})},
  goalEdit({id}){const g=goals().find(x=>x.id===id);if(!g)return;openModal({type:'goalEdit',id,title:g.title||'',date:g.date||'',why:g.why||'',steps:JSON.parse(JSON.stringify(g.steps||[]))})},
  mMainT(){S.modal.main=!S.modal.main;renderModal()},
