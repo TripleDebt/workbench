@@ -412,6 +412,7 @@ button.gtag{cursor:pointer}
 .gchk{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;cursor:pointer}
 .bedit input[type=date]{width:160px;flex:none}
 .mbedit li{padding:8px 0}
+.sorder{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}.sorder li{display:flex;align-items:center;gap:8px;padding:2px 4px;border-radius:8px}.sorder li:nth-child(odd){background:rgba(90,65,48,.06)}.sorder .sn{width:22px;text-align:right;font-size:13px;color:var(--inkm)}.sorder .sname{flex:1;min-width:0}.sorder .iconbtn[disabled]{opacity:.25}
 .lchip.dir{background:#2C584B;color:#F3EBDC;border-color:#2C584B}.lchip.ind{border:1.5px dashed #2C584B;color:#2C584B;background:transparent}
 .wopanel h3{display:flex;align-items:center;gap:8px}
 .wodone,.wonote{margin:8px 0 2px;font-size:13px}
@@ -1080,11 +1081,16 @@ function mEditProject(m){
  <label class="f">Channel</label><div class="chips">${chans.map(c=>`<button class="chip" data-act="mSet" data-k="channel" data-v="${c.id}" aria-pressed="${m.channel===c.id}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')}</div>
  ${m.kind==='series'?`<label class="f" for="ep-pat">Episode name</label><select id="ep-pat" data-bind="pattern">${['Pt.','Ep.','Part','Day',''].map(x=>`<option value="${x}" ${m.pattern===x?'selected':''}>${x?x+' 5':'#5'}</option>`).join('')}</select>`:''}
  ${contentHTML(m)}
- ${aheadHTML(m,(proj(m.id)||{stages:[]}).stages)}
+ ${stagePickHTML(m,chan(m.channel))}
+ <p class="hint">${m.kind==='series'?'New episodes use these stages. Episodes already underway pick up the change too, as long as the stages they’ve finished stay first.':'If the video is underway, the change applies as long as the stages it’s finished stay first.'} Settings holds each channel’s defaults.</p>
+ ${aheadHTML(m,m.stages)}
  <label class="f" for="ep-note">Notes</label><textarea id="ep-note" data-bind="note" placeholder="Notes, things to remember, etc.">${esc(m.note)}</textarea>
- <p class="hint">Stage changes apply to new episodes; Settings holds each channel's defaults.</p>
- <div class="actions"><button class="btn" data-act="mBack">Cancel</button><button class="btn primary" data-act="saveEditProject">Save</button></div>`;
+ ${m.err?`<div class="err">${esc(m.err)}</div>`:''} <div class="actions"><button class="btn" data-act="mBack">Cancel</button><button class="btn primary" data-act="saveEditProject">Save</button></div>`;
 }
+function stageOrderHTML(m){if(m.stages.length<2)return '';return `<label class="f">Order</label><ol class="sorder">${m.stages.map((st,i)=>`<li><span class="sn">${i+1}</span><span class="sname">${esc(st)}</span><button class="iconbtn" aria-label="Move ${esc(st)} earlier" data-act="mStageMove" data-i="${i}" data-v="-1" ${i===0?'disabled':''}>${ic('up',16)}</button><button class="iconbtn" aria-label="Move ${esc(st)} later" data-act="mStageMove" data-i="${i}" data-v="1" ${i===m.stages.length-1?'disabled':''}>${ic('down',16)}</button></li>`).join('')}</ol>`}
+function stagePickHTML(m,c){const pool=[];[...(c?c.stages:[]),...m.stages,...allStages()].forEach(s=>{if(!pool.includes(s))pool.push(s)});
+ return `<label class="f">Work stages</label><div class="chips">${pool.map(s=>`<button class="chip" data-act="mToggleStage" data-v="${esc(s)}" aria-pressed="${m.stages.includes(s)}">${esc(s)}</button>`).join('')}</div>
+ <div class="chips" style="margin-top:10px;flex-wrap:nowrap"><input type="text" data-bind="custom" data-enter="mAddStage" value="${esc(m.custom||'')}" placeholder="Add a stage" aria-label="Add a stage"><button class="btn sm" data-act="mAddStage">Add</button></div>${stageOrderHTML(m)}`}
 function mNewVideo(m){
  const chans=D.settings.channels;const c=chan(m.channel);
  const pool=[];[...c.stages,...m.stages,...allStages()].forEach(s=>{if(!pool.includes(s))pool.push(s)});
@@ -1095,8 +1101,7 @@ function mNewVideo(m){
  <label class="f" for="nv-title">${m.kind==='series'?'Series name':'Video title'}</label><input id="nv-title" type="text" data-bind="title" value="${esc(m.title)}" placeholder="${m.kind==='series'?'Gris':'Video title'}" autofocus>
  ${contentHTML(m)}
  ${m.kind==='series'?`<div class="chips" style="margin-top:4px;gap:14px;align-items:flex-end"><div style="flex:1 1 160px"><label class="f" for="nv-pat">Episode name</label><select id="nv-pat" data-bind="pattern">${['Pt.','Ep.','Part','Day',''].map(x=>`<option value="${x}" ${m.pattern===x?'selected':''}>${x?x+' 1':'#1'}</option>`).join('')}</select></div><div style="flex:0 1 120px"><label class="f" for="nv-start">Starts at</label><input id="nv-start" type="number" min="1" data-bind="start" value="${esc(m.start)}"></div></div>`:''}
- <label class="f">Work stages</label><div class="chips">${pool.map(s=>`<button class="chip" data-act="mToggleStage" data-v="${esc(s)}" aria-pressed="${m.stages.includes(s)}">${esc(s)}</button>`).join('')}</div>
- <div class="chips" style="margin-top:10px;flex-wrap:nowrap"><input type="text" data-bind="custom" data-enter="mAddStage" value="${esc(m.custom)}" placeholder="Add a stage" aria-label="Add a stage"><button class="btn sm" data-act="mAddStage">Add</button></div>
+ ${stagePickHTML(m,c)}
  ${aheadHTML(m,m.stages)}
  <label class="f">Where it goes</label><div class="chips">${[['active','Active'],['planned','Planned'],['idea','Ideas']].map(([k,l])=>`<button class="chip" data-act="mSet" data-k="status" data-v="${k}" aria-pressed="${m.status===k}">${l}</button>`).join('')}</div>
  ${m.status!=='active'?`<label class="f" for="nv-note">Notes (optional)</label><textarea id="nv-note" data-bind="note" placeholder="Notes, things to remember, etc.">${esc(m.note)}</textarea>`:''}
@@ -2149,7 +2154,8 @@ const A={
  newVideo(){const c=D.settings.channels[0]||{id:'',stages:['Record','Edit']};openModal({type:'newVideo',kind:'standalone',channel:c.id,title:'',pattern:'Pt.',start:'1',stages:[...c.stages],custom:'',status:'active',note:'',sched:'',sdate:'',stime:'',swith:'',ahead:'1',gate:'',pri:'normal',ctypes:[],games:[],gameIn:''})},
  newIdea(){A.newVideo();S.modal.status='idea';renderModal()},
  mSetChan({v}){S.modal.channel=v;S.modal.stages=[...chan(v).stages];renderModal()},
- mToggleStage({v}){const m=S.modal;if(m.stages.includes(v))m.stages=m.stages.filter(s=>s!==v);else{const order=[...chan(m.channel).stages,...allStages(),...m.stages];const set=[...m.stages,v];m.stages=order.filter((s,i)=>set.includes(s)&&order.indexOf(s)===i)}renderModal()},
+ mStageMove({i,v}){const m=S.modal,a=m.stages,k=+i,j=k+Number(v);if(j<0||j>=a.length)return;[a[k],a[j]]=[a[j],a[k]];m.ordered=true;renderModal();const b=document.querySelector(`[data-act=mStageMove][data-i="${j}"][data-v="${v}"]`);if(b&&!b.disabled)b.focus()},
+ mToggleStage({v}){const m=S.modal;if(m.stages.includes(v))m.stages=m.stages.filter(s=>s!==v);else if(m.ordered)m.stages=[...m.stages,v];else{const order=[...chan(m.channel).stages,...allStages(),...m.stages];const set=[...m.stages,v];m.stages=order.filter((s,i)=>set.includes(s)&&order.indexOf(s)===i)}renderModal()},
  mAddStage(){const m=S.modal;const v=(m.custom||'').trim();if(v&&!m.stages.includes(v))m.stages.push(v);m.custom='';renderModal()},
  saveNewVideo(){const m=S.modal;const title=(m.title||'').trim();if(!title){m.err='Give it a title first.';return renderModal()}if(!m.stages.length){m.err='Choose at least one work stage.';return renderModal()}if(!m.channel){m.err='Choose a channel.';return renderModal()}
   if(m.status==='active'&&m.sched&&!m.sdate){m.err='Pick a recording date, or turn off Scheduled recording.';return renderModal()}
@@ -2158,8 +2164,8 @@ const A={
   if(m.status==='active')newEp(p,m.kind==='series'?p.startNum:1,m.sched&&m.sdate?{date:m.sdate,time:m.stime||'',with:(m.swith||'').trim()}:null);
   S.modal=null;if(m.status==='idea')S.open.ideas=true;if(m.status==='planned')S.open.planned=true;commit();toast(m.status==='idea'?'Idea added':m.status==='planned'?'Added to Planned':'Started '+title)},
  openProject({id}){if(!proj(id))return;openModal({type:'project',id})},
- editProject({id}){const p=proj(id);openModal({type:'editProject',id,kind:p.kind,title:p.title,channel:p.channel,pattern:p.pattern||'',note:p.note||'',ahead:aheadOn(p)?'1':'0',gate:gateOf(p),pri:priOf(p),ctypes:[...(p.ctypes||[])],games:[...(p.games||[])],gameIn:'',back:S.modal&&S.modal.type==='project'?S.modal:null})},
- saveEditProject(){const m=S.modal,p=proj(m.id);p.touched=today();const t=(m.title||'').trim();if(t)p.title=t;p.channel=m.channel;if(p.kind==='series'){p.pattern=m.pattern;p.ahead=m.ahead!=='0';const opts=p.stages.slice(0,-1);p.gate=opts.includes(m.gate)?m.gate:p.stages[0]}applyContent(p,m);p.note=(m.note||'').trim();S.modal=m.back||null;commit()},
+ editProject({id}){const p=proj(id);openModal({type:'editProject',id,kind:p.kind,title:p.title,channel:p.channel,pattern:p.pattern||'',note:p.note||'',ahead:aheadOn(p)?'1':'0',gate:gateOf(p),pri:priOf(p),ctypes:[...(p.ctypes||[])],games:[...(p.games||[])],gameIn:'',stages:[...p.stages],custom:'',ordered:true,back:S.modal&&S.modal.type==='project'?S.modal:null})},
+ saveEditProject(){const m=S.modal,p=proj(m.id);if(!m.stages.length){m.err='Keep at least one work stage.';return renderModal()}p.touched=today();if(JSON.stringify(m.stages)!==JSON.stringify(p.stages)){p.stages=[...m.stages];for(const e of D.episodes){if(e.projectId!==p.id||e.done)continue;const doneSoFar=e.stages.slice(0,e.stage);if(m.stages.length>e.stage&&JSON.stringify(m.stages.slice(0,e.stage))===JSON.stringify(doneSoFar))e.stages=[...m.stages]}}const t=(m.title||'').trim();if(t)p.title=t;p.channel=m.channel;if(p.kind==='series'){p.pattern=m.pattern;p.ahead=m.ahead!=='0';const opts=p.stages.slice(0,-1);p.gate=opts.includes(m.gate)?m.gate:p.stages[0]}applyContent(p,m);p.note=(m.note||'').trim();S.modal=m.back||null;commit()},
  unshelve({id}){const p=proj(id);p.touched=today();S.open.ideas=true;commit();toast('Back in Ideas')},
  selah(){openModal({type:'selah',wk:0})},
  selahMove({v}){S.modal.wk=Math.max(0,(S.modal.wk||0)+Number(v));renderModal();const x=document.querySelector('.selah');if(x)x.scrollTop=0},
