@@ -403,6 +403,7 @@ button.gtag{cursor:pointer}
 .glegend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px}.glegend .lg{margin-left:6px}
 .lg{display:inline-block;width:26px;height:0;border-top:2.5px solid currentColor;vertical-align:middle}.lg.ind{border-top-style:dashed}
 .daylist .lg{width:18px;color:#2C584B;flex:none}
+.daylist .starrow{flex:1;min-width:0}.daylist li.evli>.iconbtn{width:44px;flex:none;justify-content:center;padding:0}.starrow .dot{flex:none;align-self:flex-start;margin-top:7px}.starrow .sttext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.starrow .stt{overflow-wrap:anywhere}.starrow .std{font-size:13px;color:var(--inkm)}
 .fnotes{margin:14px 0 4px;padding:12px 14px;border-radius:10px;background:rgba(90,65,48,.08);white-space:pre-wrap;font:400 16px/1.5 var(--serif)}
 .gwhy{margin:8px 0 0;font:italic 400 16px/1.45 var(--serif);color:var(--inkm)}
 .gthread{margin:8px -8px 0}.gthread li{grid-template-columns:104px 26px minmax(0,1fr) auto;padding-right:0;min-height:46px}
@@ -1356,7 +1357,7 @@ function mCalFilter(){const P=D.settings.prefs;return `<h2>Filter</h2><label cla
 function mStar(){
  const L=D.events.filter(e=>e.star).sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||''));
  return `<h2>${ic('star',20)} Starred dates</h2><p class="sub">Important dates you've starred on the calendar.</p>
- ${L.length?`<ul class="daylist">${L.map(e=>{const tg=tagOf(e.tag);return `<li class="evli"><button data-act="starGo" data-v="${e.date}"><span class="dot" style="background:${tg?tg.color:'#7A6A52'}"></span><span>${esc(e.title)}${e.note?`<span class="lnote">${esc(e.note)}</span>`:''}</span><span class="tm">${fmtLong(e.date)}${e.time?', '+fmtT(e.time):''}</span></button><button class="iconbtn" aria-label="Remove star from ${esc(e.title)}" title="Remove from starred dates" data-act="starRemove" data-id="${e.id}">${ic('x',16)}</button></li>`}).join('')}</ul>`:'<p class="hint">No starred dates yet. When you add or edit an event, choose Starred to keep it here.</p>'}
+ ${L.length?`<ul class="daylist">${L.map(e=>{const tg=tagOf(e.tag);return `<li class="evli"><button class="starrow" data-act="starGo" data-v="${e.date}"><span class="dot" style="background:${tg?tg.color:'#7A6A52'}"></span><span class="sttext"><span class="stt">${esc(e.title)}</span><span class="std">${fmtLong(e.date)}${e.time?', '+fmtT(e.time):''}</span>${e.note?`<span class="lnote">${esc(e.note)}</span>`:''}</span></button><button class="iconbtn" aria-label="Remove star from ${esc(e.title)}" title="Remove from starred dates" data-act="starRemove" data-id="${e.id}">${ic('x',16)}</button></li>`}).join('')}</ul>`:'<p class="hint">No starred dates yet. When you add or edit an event, choose Starred to keep it here.</p>'}
  <p class="hint">Removing a date from this list keeps the event on the calendar.</p>
  <div class="actions"><button class="btn primary" data-act="closeModal">Done</button></div>`;
 }
