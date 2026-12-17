@@ -707,6 +707,7 @@ function describeChange(A,B){
   if(/^show|hiddenTags/.test(k)){add('Calendar filter changed');break}
   add('A setting changed');break}
  if(out.length)return out[0];
+ if(J((A.settings||{}).rdNames)!==J((B.settings||{}).rdNames))return 'Renamed a Reading section';
  if(J(A.goals)!==J(B.goals)){const ga=idMap(A.goals),gb=idMap(B.goals);for(const id of new Set([...Object.keys(ga),...Object.keys(gb)])){const x=ga[id],y=gb[id];if(J(x)===J(y))continue;const nm=g=>'“'+short((g&&g.title)||'Untitled goal')+'”';if(!x)return 'Added a goal';if(!y)return 'Deleted '+nm(x);const sa=idMap(x.steps),sb=idMap(y.steps);for(const sid of new Set([...Object.keys(sa),...Object.keys(sb)])){const p=sa[sid],q=sb[sid];if(J(p)===J(q))continue;if(!p)return 'Added a step to '+nm(y);if(!q)return 'Removed a step from '+nm(y);if(!!p.done!==!!q.done)return (q.done?'Checked off “':'Unchecked “')+short(q.label||'a step')+'”';return 'Edited a step in '+nm(y)}return 'Edited '+nm(y)}}
  if(J(A.focuses)!==J(B.focuses)){const fa=idMap(A.focuses),fb=idMap(B.focuses);for(const id of new Set([...Object.keys(fa),...Object.keys(fb)])){const x=fa[id],y=fb[id];if(J(x)===J(y))continue;const nm=f=>'“'+short((f&&f.title)||'Untitled focus')+'”';if(!x)return 'Added the focus '+nm(y);if(!y)return 'Deleted '+nm(x);const sa=idMap(x.steps),sb=idMap(y.steps);for(const sid of Object.keys(sb)){const p=sa[sid],q=sb[sid];if(p&&!!p.done!==!!q.done)return (q.done?'Checked off “':'Unchecked “')+short(q.label||'a step')+'”'}return 'Edited '+nm(y)}}
  if(J(A.workouts)!==J(B.workouts)){const wa=A.workouts||{},wb=B.workouts||{};for(const d of new Set([...Object.keys(wa),...Object.keys(wb)])){if(J(wa[d])===J(wb[d]))continue;if(J((wa[d]||{}).items)!==J((wb[d]||{}).items))add('Edited the workout for '+fmtD(d));else add('Checked off part of the workout');break}if(out.length)return out[0]}
@@ -1801,7 +1802,9 @@ async function initPlanSync(db,id){
 }
 const CATCOL=['#283C5A','#6E2E2A','#4A3B55','#7A5A2E','#2E5257','#5A3A22','#2F4A3A','#3A3F66','#6B4A5E','#4F5A2E','#3B3B3B','#7A3E22'];
 const SERCOL=['#3F2A1E','#2C3E50','#4A2C2A','#2F4A3A','#5A4A2A','#3A3F66','#5A3A22','#2E5257','#4A3B55'];
-const TRK={afternoon:'Afternoon',evening:'Evening',margins:'Margins',interlude:'Interlude'};
+const RDNAMES=[['afternoon','Study'],['evening','Story'],['margins','Margins'],['interludes','Interludes'],['consider','Considerations'],['master','Master List']];
+const rdName=k=>{const o=(D.settings&&D.settings.rdNames)||{};const v=(o[k]||'').trim();return v||(RDNAMES.find(x=>x[0]===k)||[,k])[1]};
+const TRK=new Proxy({},{get:(_,k)=>k==='interlude'?'Interlude':typeof k==='string'?rdName(k):undefined});
 const MARKN={short:'Short',doorstop:'Doorstop',opponent:'Opponent',flagged:'Flagged'};
 let RIc=null;
 function RI(){
@@ -1835,7 +1838,7 @@ const doneSort=list=>list.filter(b=>bst(b.id)==='done').sort((a,b)=>((RP()[a.id]
 
 function vReading(){
  const tab=S.rdTab||'afternoon';const R=RI();
- const tabs=[['afternoon','Afternoon'],['evening','Evening'],['margins','Margins'],['interludes','Interludes'],['consider','Considerations'],['master','Master List']];
+ const tabs=RDNAMES.map(([k])=>[k,rdName(k)]);
  const ed=!!S.planEdit;
  const head=`<div class="head"><h1>Reading</h1><div class="tools">${ed?`<button class="btn" data-act="planUndo2" ${(S.undo||[]).length?'':'disabled'} title="Undo the last change (Ctrl or ⌘ + Z)">${ic('undo',16)}<span>Undo</span></button>`:''}<button class="btn ${ed?'primary':''}" data-act="planEditT">${ed?'Done editing':ic('edit',16)+'<span>Edit plan</span>'}</button>${ed?'':tab==='margins'?`<button class="btn primary" data-act="marginsFin">${ic('check')}<span>Finished a Margins book</span></button>`:`<button class="btn primary" data-act="rdFinish">${ic('check')}<span>Finished a book</span></button>`}</div></div>${ed?`<div class="editbar"><b>Editing the plan.</b> Changes are saved to plan ${esc(EPL().plan_version||'')}${S.revBumped?'':' (a new version starts with your first change)'} and listed for your reading chat when you save the plan file.</div>`:''}
  <div class="chips dark" style="margin-bottom:20px">${tabs.map(([k,l])=>`<button class="chip" data-act="rdTab" data-v="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>`;
@@ -1892,7 +1895,7 @@ function vMasterList(){
  const any=f.t.length||f.m.length||f.s.length||q;
  return `<div class="panel" style="padding:16px 18px;margin-bottom:6px">
  <input type="search" id="mlq" placeholder="Filter by title or author" aria-label="Filter by title or author" value="${esc(f.q)}" data-input="mlq">
- <label class="f">Track</label><div class="chips">${chip('t','afternoon','Afternoon')}${chip('t','evening','Evening')}${chip('t','margins','Margins')}</div>
+ <label class="f">Track</label><div class="chips">${chip('t','afternoon',rdName('afternoon'))}${chip('t','evening',rdName('evening'))}${chip('t','margins',rdName('margins'))}</div>
  <label class="f">Tags</label><div class="chips">${Object.entries(MARKN).map(([k,l])=>chip('m',k,l)).join('')}</div>
  <label class="f">Status</label><div class="chips">${chip('s','none','Not started')}${chip('s','reading','Reading')}${chip('s','done','Finished')}${chip('s','abandoned','Set aside')}${any?'<button class="chip" data-act="mlrClear">Clear filters</button>':''}</div></div>
  <div id="mlres">${mlResults(secs,shown.length)}</div>`;
@@ -1943,7 +1946,7 @@ function planDiff(a,b){const am={},bm={};(a.books||[]).forEach(x=>am[x.id]=x);(b
  const prog=RP();const lost=removed.filter(x=>prog[x.id]);
  return {added,removed,moved,retitled,lost}}
 function mPlanPreview(m){const d=m.diff,old=EPL(),nw=m.plan;const lst=(arr,f)=>arr.slice(0,8).map(x=>`<li>${f(x)}</li>`).join('')+(arr.length>8?`<li class="hint">and ${arr.length-8} more</li>`:'');
- const cnt=p=>{const c={afternoon:0,evening:0,margins:0};(p.books||[]).forEach(b=>c[b.track]=(c[b.track]||0)+1);return `${(p.books||[]).length} books (Afternoon ${c.afternoon}, Evening ${c.evening}, Margins ${c.margins})`};
+ const cnt=p=>{const c={afternoon:0,evening:0,margins:0};(p.books||[]).forEach(b=>c[b.track]=(c[b.track]||0)+1);return `${(p.books||[]).length} books (${rdName('afternoon')} ${c.afternoon}, ${rdName('evening')} ${c.evening}, ${rdName('margins')} ${c.margins})`};
  const SN={none:'Not started',reading:'Reading',done:'Finished',abandoned:'Set aside'};const RM=RI().map;const nm=id=>{const b=(nw.books||[]).find(x=>x.id===id)||RM[id];return b?b.title:id};
  return `<h2>Import this plan?</h2>${(m.warn||[]).length?`<div class="rulewarn" style="margin:10px 0">${ic('flag',16)}<span>${m.warn.map(esc).join('<br>')}</span></div>`:''}
  <p class="sub">${esc(old.plan_version||'Current')} → <b>${esc(nw.plan_version||'new plan')}</b>${nw.generated?', generated '+esc(nw.generated):''}</p>
@@ -1960,7 +1963,7 @@ async function saveFile(name,obj,msg){try{const dl=window.claude&&await claude.u
 function progressExport(){const R=RI();const P=RPreal();return {exported:today(),plan_version:PLAN.plan.plan_version||'',progress:Object.keys(P).map(id=>{const b=R.map[id];return {id,title:b?b.title:'(not in current plan)',track:b?b.track:'',status:{reading:'reading',done:'finished',abandoned:'set aside'}[P[id].s]||P[id].s,started:P[id].start||null,finished:P[id].end||null}})}}
 function readingSettings(){const P=EPL();const c={afternoon:0,evening:0,margins:0};(P.books||[]).forEach(b=>c[b.track]=(c[b.track]||0)+1);
  const pr=Object.values(RP());const fin=pr.filter(x=>x.s==='done').length,rd=pr.filter(x=>x.s==='reading').length;
- return `<div class="panel setcard"><h3>Reading plan</h3><p class="hint">Plan ${esc(P.plan_version||'')}${P.generated?', generated '+fmtLong(P.generated):''}. ${(P.books||[]).length} books: Afternoon ${c.afternoon}, Evening ${c.evening}, Margins ${c.margins}. ${(P.interludes||[]).length} interlude series, ${(P.considering||[]).length} under consideration.</p><p class="hint">Progress: ${fin} finished, ${rd} reading now.</p></div>
+ return `<div class="panel setcard"><h3>Reading plan</h3><p class="hint">Plan ${esc(P.plan_version||'')}${P.generated?', generated '+fmtLong(P.generated):''}. ${(P.books||[]).length} books: ${rdName('afternoon')} ${c.afternoon}, ${rdName('evening')} ${c.evening}, ${rdName('margins')} ${c.margins}. ${(P.interludes||[]).length} interlude series, ${(P.considering||[]).length} under consideration.</p><p class="hint">Progress: ${fin} finished, ${rd} reading now.</p></div>
  <div class="panel setcard"><h3>Import an updated plan</h3><p class="hint">Choose the reading-plan.json your reading chat gives you. You'll see what changed before anything is replaced, and your progress carries over.</p><div class="small-actions" style="margin-top:14px"><label class="btn sm primary" for="planf" style="cursor:pointer">Choose plan file</label><input id="planf" type="file" accept=".json,application/json" class="sr" data-chg="planFile">${PLAN.testPlan?'<button class="btn sm" data-act="planUndo">Remove test plan</button>':''}${PLAN.prev&&!PLAN.testPlan?'<button class="btn sm" data-act="planUndo">Undo last import</button><button class="btn sm" data-act="planPrevSave">Save the previous plan</button>':''}</div></div>
  ${(()=>{const W=PLAN.plan.workbench||{};const E=W.edits||[];const un=E.filter(e=>e.at>(W.last_export_at||0)).length;return `<div class="panel setcard"><h3>Save the plan file</h3><p class="hint">One file with the whole plan, your progress on every book, and a list of the edits you've made in Workbench. Upload it to your reading chat, then import what it gives back.</p><p class="hint">${W.last_export_at?'Last saved '+fmtLong(ds(new Date(W.last_export_at))):'Not saved yet'}${un?` · <b>${un} edit${un===1?'':'s'} since then</b>`:''}.</p><div class="small-actions" style="margin-top:14px"><button class="btn sm primary" data-act="planSave">Save plan file</button></div></div>`})()}
  <div class="panel setcard"><h3>Book colors</h3><p class="hint">The default spine color for each category. You can also give any single book its own color while editing the plan.</p><div class="catcolors">${(P.categories||[]).slice().sort((a,b)=>a.order-b.order).map((c,i)=>`<button class="catcol" data-act="catColorOpen" data-v="${esc(c.name)}"><span class="eswatch" style="background:${catColor(c.name,(P.categories||[]).indexOf(c))}"></span>${esc(c.name)}</button>`).join('')}</div></div>`}
@@ -2100,7 +2103,7 @@ function vSettings(){
  }else if(s==='general'){
   body=`<div class="panel setcard"><h3>Deleting</h3><p class="hint">Deleting always asks first for notes, events, countdowns, videos, lists and schedules.</p><div style="margin-top:12px"><button class="chip" data-act="confirmSmallT" aria-pressed="${D.settings.prefs.confirmSmall!==false}">Also ask for small things</button></div><p class="hint">Small things are list items, schedule blocks, work stages and upload checklist items. With this off they go right away, and Undo still brings them back.</p></div>`;
  }else if(s==='reading'){
-  body=readingSettings();
+  body=`<div class="panel setcard"><h3>Section names</h3><p class="hint">What each part of the Reading page is called. Leave a box empty to use the standard name. Renaming never moves books or progress.</p><div class="rdnames">${RDNAMES.map(([k,d])=>`<label class="f" for="rn-${k}">${d==='Study'?'Study (the deeper reading)':d==='Story'?'Story (the stories)':d}</label><input id="rn-${k}" type="text" maxlength="40" placeholder="${esc(d)}" value="${esc(((D.settings.rdNames||{})[k])||'')}" data-chg="rdName" data-k="${k}">`).join('')}</div></div>`+readingSettings();
  }else if(s==='appearance'){
   const cur=D.settings.prefs.wood||'walnut';
   const wt=S.woodTab||(cur.startsWith('n-')?'natural':'generated');const WL=wt==='natural'?NATW:WOODS;
@@ -2516,6 +2519,7 @@ const CHG={
  worship(t){D.settings.worship[t.dataset.k]=t.value;commit()},
  woCheck(t){const d=t.dataset.v;D.workouts=D.workouts||{};const w=D.workouts[d]=D.workouts[d]||{};const i=+t.dataset.i;const a=new Set(w.done||[]);if(t.checked)a.add(i);else a.delete(i);if(a.size)w.done=[...a].sort((x,y)=>x-y);else delete w.done;woClean(d);commit()},
  gStepDone(t){const o=(t.dataset.k==='f'?focuses():goals()).find(x=>x.id===t.dataset.id);const st=o&&(o.steps||[]).find(x=>x.id===t.dataset.b);if(!st)return;if(t.checked)st.done=true;else delete st.done;commit()},
+ rdName(t){const k=t.dataset.k,v=t.value.trim();const o=D.settings.rdNames=Object.assign({},D.settings.rdNames);if(v&&v!==(RDNAMES.find(x=>x[0]===k)||[])[1])o[k]=v;else delete o[k];if(!Object.keys(o).length)delete D.settings.rdNames;commit()},
  bkDays(t){const n=Math.round(+t.value);if(!(n>=1)){t.value=bkDays();return}D.settings.prefs.bkDays=Math.min(365,n);commit()},
  woDefault(t){D.settings.workout={...(D.settings.workout||{}),items:woLines(t.value)};commit()},
  importFile(t){const f=t.files&&t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!data||!data.settings||!Array.isArray(data.projects))throw 0;openModal({type:'confirm',narrow:true,title:'Restore this backup?',text:'Everything currently in the app will be replaced by the backup from '+(data.updatedAt?fmtD(ds(new Date(data.updatedAt))):'the file')+'.',yes:'Restore',run:'importDo',data})}catch(e){toast('That file isn’t a Workbench backup')}};r.readAsText(f);t.value=''}
